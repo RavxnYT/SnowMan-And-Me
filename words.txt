@@ -1,0 +1,5 @@
+# Put any words you want here, one line at a time, then save and refresh the page.
+# Just write normal sentences. The page turns each one into code by itself.
+# About 9 lines fits the chorus exactly: one line of yours for each line that is sung.
+# Lines that start with # are ignored. With nothing below, the page shows the note already in it.
+
