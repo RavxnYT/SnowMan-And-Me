@@ -97,12 +97,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-o
 #seek::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;margin-top:-5px;border-radius:50%;background:var(--gold)}
 #seek::-moz-range-thumb{width:13px;height:13px;border:0;border-radius:50%;background:var(--gold)}
 
-#tube{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:76px;width:min(356px,100% - 32px);height:200px;border-radius:12px;overflow:hidden;background:#000;box-shadow:0 0 0 1px #b9ccff40,0 18px 50px #0009;transition:opacity .5s}
-#tube.off{opacity:0;pointer-events:none}
-@media (min-width:1000px) and (min-height:640px){#tube{width:min(38vw,520px);height:auto;aspect-ratio:16/9}.tube #gate{top:42%!important}}
+#tube{position:absolute;right:0;bottom:0;width:320px;height:200px;overflow:hidden;opacity:0;pointer-events:none}
 #tube iframe{display:block;width:100%;height:100%;border:0}
-.tube #gate{top:38%}
-.tube #sync{bottom:auto;top:38%}
 
 /* timing helper, only at index.html#sync */
 #sync{position:absolute;inset:auto 0 0;margin:auto;width:min(620px,100% - 24px);bottom:84px;padding:18px;border-radius:14px;background:#0b1330f2;box-shadow:0 0 0 1px #8bb4ff55;text-align:center}
@@ -170,7 +166,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-o
 
   <canvas id="snow"></canvas>
 
-  <div id="tube" class="off" aria-hidden="true" hidden><div id="yt"></div></div>
+  <div id="tube" aria-hidden="true" hidden><div id="yt"></div></div>
 
   <div id="gate"><p>I wrote you something, Lynn.</p>
     <button class="go" id="go" disabled><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg>Play</button>
@@ -198,8 +194,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-o
               @flurry  heavy snow                @sway  camera dances
               @sun     warm light
    video      The YouTube video the song comes from, starting at videoFrom, in
-              seconds. It stays out of sight, and only shows itself if the
-              song needs a tap to start. Works online or with "Start for Lynn".
+              seconds. It plays in the background, out of sight.
+              Works online or with "Start for Lynn".
    song       Or put an audio file with this name next to index.html. It is
               used instead of the video, starting at songFrom.
    songTimes  When each line starts, in seconds. Leave empty for the timing
@@ -398,19 +394,6 @@ const openTube = id => new Promise((ok, no) => {
   };
   document.head.append(s);
 });
-// the video is only shown while the song is stuck: a phone that wants a tap on it, or an ad to skip
-let shown = false, stuckAt = 0;
-function show(on) {
-  if (on === shown) return; shown = on;
-  $('tube').classList.toggle('off', !on); $('tube').setAttribute('aria-hidden', !on); app.classList.toggle('tube', on);
-  const f = $('tube').querySelector('iframe'); if (f) f.tabIndex = on ? 0 : -1;
-  if (on) $('hint').textContent = 'Tap play on the video to start the song';
-}
-function watchTube(ms) {
-  const stuck = tube && !paused && (starting || state === 'play') && t < finish && (music.paused || music.currentTime < from - 1);
-  if (!stuck) stuckAt = 0; else if (!stuckAt) stuckAt = ms;
-  show(stuck && (shown || ms - stuckAt > 4000));
-}
 const KEY = 'for-lynn-times';
 const ready = (async () => {
   try { // your own words, if words.txt has any
@@ -503,7 +486,7 @@ function step(dt, now) {
 
   // where the camera wants to be
   const out = state === 'play' && t > finish + .7, p = POSES[cur % POSES.length], left = W < 700 ? W * .08 : W * .13;
-  let s = cur ? [.98, .9, 1.02][cur % 3] : (state === 'gate' ? 1.25 : .8), rx = p[0], ry = p[1], rz = p[2], ty = cy + lh / 2, fy = state === 'gate' ? (shown ? .24 : .4) : shown ? .36 : .47, tx;
+  let s = cur ? [.98, .9, 1.02][cur % 3] : (state === 'gate' ? 1.25 : .8), rx = p[0], ry = p[1], rz = p[2], ty = cy + lh / 2, fy = state === 'gate' ? .4 : .47, tx;
   if (state === 'gate') { rx = 8; ry = 14; rz = -6; tx = r.text.length * cw / 2; }
   else {
     const start = Math.max(0, r.indent - 2) * cw, over = Math.max(0, cx - start - (W * .74 - left) / s);
@@ -539,7 +522,6 @@ function frame(ms) {
     if (isSong && t > finish + hold && !music.paused) { music.volume = clamp(1 - (t - finish - hold) / 4, 0, 1); if (t > finish + hold + 4) music.pause(); }
     const p = clamp(t / total, 0, 1); if (document.activeElement !== $('seek') || !dragging) $('seek').value = p * 1000; $('seek').style.setProperty('--p', p * 100 + '%');
   }
-  watchTube(ms);
   if (!paused || state !== 'play') step(dt, ms / 1000);
   requestAnimationFrame(frame);
 }
@@ -553,8 +535,9 @@ function onTube(s) { // someone used the video's own buttons
   if (s === 1 && paused) { paused = false; app.classList.remove('blink'); icon(); } else if (s === 2 && !paused && !starting) { paused = true; app.classList.add('blink'); icon(); }
 }
 async function play() {
-  if ($('go').disabled || starting) return;
-  starting = true; if (tube) $('hint').textContent = 'Starting the song';
+  if ($('go').disabled) return;
+  if (starting) { if (tube) music.play(); return; } // a second tap, for phones that held the sound back
+  starting = true; if (tube) { $('hint').textContent = 'Starting the song'; setTimeout(() => { if (starting) $('hint').textContent = 'Tap Play once more'; }, 4000); }
   jump(0); paused = false; icon(); app.classList.remove('done', 'blink');
   silent = false; try { await music.play(); } catch { silent = true; }
   starting = false; begin();
