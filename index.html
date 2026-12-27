@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&display=swap">
 <style>
-:root{color-scheme:dark;--mono:"JetBrains Mono",ui-monospace,"Cascadia Code",Consolas,monospace;
+:root{color-scheme:dark;--bt:.5717s;--mono:"JetBrains Mono",ui-monospace,"Cascadia Code",Consolas,monospace;
   --snow:#eef4ff;--mist:#a9b8dc;--gold:#ffe29a;--pink:#ff7eb0;--violet:#c79bff;--cyan:#8be9ff;--teal:#5fe0c2;--blue:#78b4ff}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -41,10 +41,25 @@ body{margin:0;overflow:hidden;background:#04050c;color:var(--snow);font:500 16px
 .line.now{opacity:1}
 .line u{position:absolute;right:100%;margin-right:2.1em;top:.75em;font-size:.45em;font-weight:500;color:#7284b3;text-decoration:none;opacity:0}
 .line.seen u{opacity:1}
-.line b{font-weight:inherit;opacity:0}
+.line b{font-weight:inherit;opacity:0;display:inline-block;white-space:pre}
 .line b.on{opacity:1}
-.now b.on{animation:hot .7s ease-out;text-shadow:0 0 .42em color-mix(in srgb,currentColor 55%,transparent)}
+.now b.on{animation:fly .6s cubic-bezier(.18,1.35,.4,1),hot .8s ease-out;text-shadow:0 0 .42em color-mix(in srgb,currentColor 55%,transparent)}
 .line b.her.on{text-shadow:0 0 .1em #fff6,0 0 .6em #ffd36bcc}
+@keyframes fly{from{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(var(--z))}}
+.now.full b.on{animation:wave calc(var(--bt)*2) ease-in-out calc(var(--i)*38ms) infinite}
+@keyframes wave{0%,60%,100%{transform:none}25%{transform:translateY(-.2em) rotate(-5deg) scale(1.1)}42%{transform:translateY(.05em)}}
+#code.boom b{animation:none;transition:transform 1.5s cubic-bezier(.1,.7,.3,1),opacity 1.3s;transform:translate(calc(var(--x)*9),calc(var(--y)*9)) rotate(calc(var(--r)*4)) scale(2.2);opacity:0}
+#band::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#fff0 46%,#ffffff2e 50%,#fff0 54%);animation:gleam 2.6s linear infinite}
+@keyframes gleam{from{transform:translateX(-30%)}to{transform:translateX(30%)}}
+.aur{position:absolute;inset:-40%;pointer-events:none;opacity:.55;animation:drift 13s ease-in-out infinite alternate}
+#a1{background:radial-gradient(46% 12% at 42% 36%,#2fe0b85c,transparent),radial-gradient(38% 10% at 62% 44%,#8a5cff6b,transparent)}
+#a2{background:radial-gradient(40% 11% at 60% 60%,#ff5fa84d,transparent),radial-gradient(44% 9% at 36% 52%,#3f9bff5c,transparent);animation-duration:9s;animation-direction:alternate-reverse}
+@keyframes drift{from{transform:rotate(-16deg) scale(1)}to{transform:rotate(14deg) scale(1.3)}}
+#rays{position:absolute;left:50%;top:50%;width:220vmax;height:220vmax;margin:-110vmax;pointer-events:none;opacity:0;transition:opacity 1s;background:repeating-conic-gradient(#ffd98a24 0 7deg,#ffd98a00 11deg 20deg);-webkit-mask:radial-gradient(#000,transparent 62%);mask:radial-gradient(#000,transparent 62%);animation:turn 26s linear infinite}
+@keyframes turn{to{transform:rotate(1turn)}}
+[data-fx=sun] #rays{opacity:1}
+#frost{pointer-events:none;opacity:0;transition:opacity .5s;background:radial-gradient(closest-side,#fff0 62%,#bfe6ff1f 84%,#e6f6ff47 100%);box-shadow:inset 0 0 12vmin #cdeaff6b}
+[data-fx=freeze] #frost{opacity:1}
 @keyframes hot{from{color:#fff;text-shadow:0 0 .12em #fff,0 0 .8em currentColor}}
 .t-key{color:var(--violet)}.t-str{color:#ffe9b8}.t-num{color:#ffb27a}.t-pun{color:var(--teal)}.t-dot{color:var(--snow)}
 .t-fn{color:var(--blue)}.t-a{color:var(--pink)}.t-b{color:var(--cyan)}.t-com{color:#cfdcff}.her{color:var(--gold)}
@@ -58,6 +73,30 @@ body{margin:0;overflow:hidden;background:#04050c;color:var(--snow);font:500 16px
 .done #end{opacity:1;visibility:visible;transition:opacity 2.4s}
 .done #stage,.done #shade{opacity:0}
 #end svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#dance,.hd,.hat,#love,.tree use{transform-box:view-box}
+.done #dance{animation:dance calc(var(--bt)*4) ease-in-out infinite;transform-origin:50% 89%}
+@keyframes dance{0%,100%{transform:rotate(-3.4deg)}12.5%{transform:rotate(-2deg) translateY(-26px)}25%{transform:none}50%{transform:rotate(3.4deg)}62.5%{transform:rotate(2deg) translateY(-26px)}75%{transform:none}}
+.done .hd{animation:nod calc(var(--bt)*2) ease-in-out infinite alternate}
+#hd1{transform-origin:505px 562px}#hd2{transform-origin:695px 562px;animation-direction:alternate-reverse!important}
+@keyframes nod{from{transform:rotate(-10deg)}to{transform:rotate(10deg)}}
+.done .hat{animation:tip calc(var(--bt)*8) ease-in-out infinite;transform-origin:695px 484px}
+@keyframes tip{0%,70%,100%{transform:none}78%{transform:translateY(-58px) rotate(-22deg)}86%{transform:translateY(-64px) rotate(200deg)}94%{transform:translateY(-6px) rotate(360deg)}94.1%{transform:translateY(-6px)}}
+.done #love{animation:thump var(--bt) ease-out infinite;transform-origin:600px 560px}
+@keyframes thump{0%{transform:scale(1.42)}100%{transform:scale(1)}}
+.done #halo2{animation:glow calc(var(--bt)*3) ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes glow{0%{transform:scale(1.22)}100%{transform:scale(1)}}
+.tree use{transform-box:fill-box;transform-origin:50% 100%}
+.done .tree use{animation:lean calc(var(--bt)*4) ease-in-out infinite alternate}
+.done .tree use:nth-child(2n){animation-direction:alternate-reverse}
+@keyframes lean{from{transform:rotate(-3.5deg)}to{transform:rotate(3.5deg)}}
+#words h2 span{display:inline-block;white-space:nowrap}
+#words h2 i{display:inline-block;font-style:normal}
+.done #words h2 i{animation:drop .9s cubic-bezier(.2,1.5,.4,1) calc(.5s + var(--i)*70ms) backwards,hop calc(var(--bt)*4) ease-in-out calc(1.8s + var(--i)*70ms) infinite}
+@keyframes drop{from{transform:translateY(-70vh) rotate(var(--r)) scale(2.4);opacity:0}}
+@keyframes hop{0%,40%,100%{transform:none;color:var(--snow)}18%{transform:translateY(-.3em) rotate(-7deg) scale(1.12);color:var(--gold)}}
+.done .icons svg:first-child{animation:thump var(--bt) ease-out infinite}
+.done .icons svg:last-child{animation:roll calc(var(--bt)*4) ease-in-out infinite}
+@keyframes roll{0%,100%{transform:rotate(-16deg)}25%{transform:translateY(-.35em)}50%{transform:rotate(16deg)}75%{transform:translateY(-.35em) rotate(180deg)}}
 #pair{transform:translateY(46px);transition:transform 3s cubic-bezier(.16,.8,.24,1)}
 .done #pair{transform:none}
 #words{position:absolute;left:0;right:0;top:max(7vh,calc(env(safe-area-inset-top,0px) + 24px));padding:0 24px;text-align:center}
@@ -82,6 +121,9 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-o
 .go:hover{transform:translateY(-2px);box-shadow:0 0 60px #ffd36b8c}
 .go:disabled{opacity:.55;cursor:progress}
 .go svg{width:16px;height:16px}
+#gate .go:enabled{animation:call 1.5s ease-in-out infinite}
+@keyframes call{50%{transform:scale(1.07);box-shadow:0 0 78px #ffd36bb3}}
+.lite .now.full b.on,.lite .tree use{animation:none!important}
 .quiet{padding:0 20px;border-radius:10px;background:#0c1738b3;box-shadow:inset 0 0 0 1px #b9ccff66}
 .quiet:hover{background:#1a2a5ccc}
 #gate{position:absolute;left:0;right:0;top:57%;padding:0 24px;text-align:center;transition:opacity .6s,visibility 0s .6s}
@@ -114,11 +156,12 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-o
 <div id="app" class="blink">
   <h1 class="sr">For Lynn</h1>
   <div class="glow" id="g1"></div><div class="glow" id="g2"></div>
+  <div class="aur" id="a1"></div><div class="aur" id="a2"></div><div id="rays"></div>
   <div id="stage" class="fill"><div id="world" aria-hidden="true">
     <div id="chrome"><div class="bar">for-lynn.ts</div><div class="tabs"><span>for-lynn.ts &nbsp;×</span><span>{} winter.json</span></div><div>us &nbsp;›&nbsp; for-lynn.ts &nbsp;›&nbsp; winter</div></div>
     <div id="band"></div><div id="guide"></div><div id="code"></div><div id="caret"></div>
   </div></div>
-  <div id="shade" class="fill"></div>
+  <div id="shade" class="fill"></div><div id="frost" class="fill"></div>
 
   <section id="end" class="fill" aria-label="The ending">
     <svg viewBox="0 0 1200 900" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Two snowmen holding hands on a snowy hill in front of a big moon">
@@ -134,33 +177,33 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-o
         <symbol id="pine" viewBox="0 0 100 180" overflow="visible"><path d="M45 150h10v30H45z" fill="#1d1a4a"/><path d="M50 0 76 52H64L88 100H72l26 54H2l26-54H12l24-48H24z"/><path d="M50 0 76 52H64q-12-8-14-52zM72 100h16L64 52q4 34 8 48z" fill="#cdd9ff" opacity=".55"/></symbol>
       </defs>
       <rect width="1200" height="900" fill="url(#sky)"/>
-      <circle cx="600" cy="520" r="330" fill="url(#halo)"/>
+      <circle id="halo2" cx="600" cy="520" r="330" fill="url(#halo)"/>
       <circle cx="600" cy="520" r="186" fill="url(#moon)"/>
       <g fill="#f0c893" opacity=".45"><circle cx="538" cy="432" r="24"/><circle cx="668" cy="408" r="15"/><circle cx="600" cy="392" r="8"/><circle cx="722" cy="486" r="20"/></g>
       <path d="M0 640q140-92 300-44t330 8 300-28 270 40v300H0z" fill="url(#far)"/>
-      <g fill="#3a3787"><use href="#pine" x="60" y="500" width="78" height="140"/><use href="#pine" x="150" y="530" width="58" height="104"/><use href="#pine" x="1010" y="486" width="84" height="151"/><use href="#pine" x="1104" y="524" width="62" height="112"/><use href="#pine" x="930" y="528" width="52" height="94"/></g>
+      <g class="tree" fill="#3a3787"><use href="#pine" x="60" y="500" width="78" height="140"/><use href="#pine" x="150" y="530" width="58" height="104"/><use href="#pine" x="1010" y="486" width="84" height="151"/><use href="#pine" x="1104" y="524" width="62" height="112"/><use href="#pine" x="930" y="528" width="52" height="94"/></g>
       <path d="M0 720q220-96 470-40t430-22 300 12v240H0z" fill="url(#mid)"/>
-      <g fill="#2a2768"><use href="#pine" x="222" y="524" width="112" height="202"/><use href="#pine" x="-24" y="560" width="128" height="230"/><use href="#pine" x="876" y="528" width="106" height="191"/><use href="#pine" x="1090" y="556" width="132" height="238"/></g>
+      <g class="tree" fill="#2a2768"><use href="#pine" x="222" y="524" width="112" height="202"/><use href="#pine" x="-24" y="560" width="128" height="230"/><use href="#pine" x="876" y="528" width="106" height="191"/><use href="#pine" x="1090" y="556" width="132" height="238"/></g>
       <path d="M0 822q300-92 620-66t580 22v130H0z" fill="url(#near)"/>
       <path d="M0 868q340-60 700-40t500 8v70H0z" fill="#7584cc" opacity=".45"/>
-      <g id="pair">
+      <g id="pair"><g id="dance">
         <ellipse cx="505" cy="800" rx="118" ry="17" fill="#5767b4" opacity=".6"/><ellipse cx="695" cy="800" rx="118" ry="17" fill="#5767b4" opacity=".6"/>
         <!-- arms -->
         <g fill="none" stroke="#3d2536" stroke-width="7" stroke-linecap="round"><path d="M452 604q-26-10-46-48m13 22-22-3m9-19-4-16"/><path d="M748 604q24-12 42-56m-11 24 21-4m-10-20 3-16"/><path d="M556 612q22 22 46 16"/><path d="M644 612q-20 22-46 16m6 0 6 13m-14-13-7 12"/></g>
         <!-- hers -->
-        <circle cx="505" cy="718" r="86" fill="url(#ball)"/><circle cx="505" cy="612" r="62" fill="url(#ball)"/><circle cx="505" cy="520" r="46" fill="url(#ball)"/>
+        <circle cx="505" cy="718" r="86" fill="url(#ball)"/><circle cx="505" cy="612" r="62" fill="url(#ball)"/><g fill="#201833"><circle cx="505" cy="598" r="5"/><circle cx="505" cy="622" r="5"/><circle cx="505" cy="700" r="5.6"/></g><g class="hd" id="hd1"><circle cx="505" cy="520" r="46" fill="url(#ball)"/>
         <path d="M459 511q4-52 46-52t46 52q-46-17-92 0z" fill="#2f8f97"/><path d="M470 482q35-14 70 0" fill="none" stroke="#bff3ee" stroke-width="6"/><path d="M457 506q48-20 96 0v14q-48-18-96 0z" fill="#dff7f4"/><circle cx="505" cy="453" r="14" fill="#fff"/>
-        <g fill="#201833"><circle cx="497" cy="526" r="5.4"/><circle cx="526" cy="525" r="5.4"/><circle cx="505" cy="598" r="5"/><circle cx="505" cy="622" r="5"/><circle cx="505" cy="700" r="5.6"/></g>
+        <g fill="#201833"><circle cx="497" cy="526" r="5.4"/><circle cx="526" cy="525" r="5.4"/></g>
         <path d="M513 531 552 541 514 545q-5-7-1-14z" fill="url(#nose)"/><path d="M496 549q12 9 26 3" fill="none" stroke="#201833" stroke-width="4" stroke-linecap="round"/>
-        <g fill="#ff8fa8" opacity=".55"><circle cx="484" cy="541" r="7"/></g>
+        <g fill="#ff8fa8" opacity=".55"><circle cx="484" cy="541" r="7"/></g></g>
         <path d="M462 556q43 26 86 0l5 19q-48 28-96 0z" fill="#e0315a"/><path d="M477 578l27 6-6 74-29-4z" fill="#c4234b"/><path d="M473 607l28 5-1 11-28-5zM471 632l28 4-1 10-28-4z" fill="#ffd8de"/><path d="M462 565q43 25 88 0" fill="none" stroke="#ff7b98" stroke-width="4"/>
         <!-- his -->
-        <circle cx="695" cy="718" r="86" fill="url(#ball)"/><circle cx="695" cy="612" r="62" fill="url(#ball)"/><circle cx="695" cy="520" r="46" fill="url(#ball)"/>
-        <path d="M665 424h60l5 58h-70z" fill="#231c42"/><path d="M661 466h69l1 16h-71z" fill="#ffd36b"/><rect x="642" y="479" width="106" height="12" rx="6" fill="#231c42"/><path d="M712 424h13l5 58h-13z" fill="#4b4180"/>
-        <g fill="#201833"><circle cx="674" cy="517" r="5.4"/><circle cx="703" cy="517" r="5.4"/><circle cx="695" cy="590" r="5"/><circle cx="695" cy="614" r="5"/><circle cx="695" cy="638" r="5"/><circle cx="695" cy="700" r="5.6"/><circle cx="663" cy="537" r="3.6"/><circle cx="671" cy="546" r="3.6"/><circle cx="682" cy="551" r="3.6"/><circle cx="694" cy="551" r="3.6"/><circle cx="705" cy="546" r="3.6"/><circle cx="713" cy="537" r="3.6"/></g>
-        <path d="M687 523 648 532 686 537q5-7 1-14z" fill="url(#nose)"/>
-        <path d="M600 588c-16-13-22-20-22-29 0-13 16-17 22-5 6-12 22-8 22 5 0 9-6 16-22 29z" fill="#e0315a"/>
-      </g>
+        <circle cx="695" cy="718" r="86" fill="url(#ball)"/><circle cx="695" cy="612" r="62" fill="url(#ball)"/><g fill="#201833"><circle cx="695" cy="590" r="5"/><circle cx="695" cy="614" r="5"/><circle cx="695" cy="638" r="5"/><circle cx="695" cy="700" r="5.6"/></g><g class="hd" id="hd2"><circle cx="695" cy="520" r="46" fill="url(#ball)"/>
+        <g class="hat"><path d="M665 424h60l5 58h-70z" fill="#231c42"/><path d="M661 466h69l1 16h-71z" fill="#ffd36b"/><rect x="642" y="479" width="106" height="12" rx="6" fill="#231c42"/><path d="M712 424h13l5 58h-13z" fill="#4b4180"/></g>
+        <g fill="#201833"><circle cx="674" cy="517" r="5.4"/><circle cx="703" cy="517" r="5.4"/><circle cx="663" cy="537" r="3.6"/><circle cx="671" cy="546" r="3.6"/><circle cx="682" cy="551" r="3.6"/><circle cx="694" cy="551" r="3.6"/><circle cx="705" cy="546" r="3.6"/><circle cx="713" cy="537" r="3.6"/></g>
+        <path d="M687 523 648 532 686 537q5-7 1-14z" fill="url(#nose)"/></g>
+        <path id="love" d="M600 588c-16-13-22-20-22-29 0-13 16-17 22-5 6-12 22-8 22 5 0 9-6 16-22 29z" fill="#e0315a"/>
+      </g></g>
       <path d="M330 838q70-40 130-42 40 0 70 4 70 8 130-2 40-8 90 2 70 10 130 38-120 26-280 24t-270-24z" fill="#dbe5ff"/><path d="M440 803q46-12 92-2t128-3 84 6q-40-2-84 5t-128 3-92-9z" fill="#fff" opacity=".8"/>
     </svg>
     <div id="words"><h2>Wifey + Potatos</h2><p>Will always be in love with you! <span class="icons"><svg viewBox="0 0 48 44" role="img" aria-label="heart"><path d="M24 42C10 30 3 23 3 13.500 3 1 19-2 24 9 29-2 45 1 45 13.500 45 23 38 30 24 42z" fill="#e0315a"/><path d="M10 13q1-6 6-6" fill="none" stroke="#ff9db1" stroke-width="3.500" stroke-linecap="round"/></svg><svg viewBox="0 0 56 44" role="img" aria-label="potato"><path d="M8 13C15 2 31 1 42 6c11 5 14 17 8 27-6 9-20 10-31 8C6 39 1 25 8 13z" fill="#d9a35f"/><path d="M11 15C17 6 28 4 38 7" fill="none" stroke="#f3cd94" stroke-width="3.500" stroke-linecap="round"/><g fill="#a87338"><ellipse cx="14" cy="28" rx="2.600" ry="1.700"/><ellipse cx="43" cy="14" rx="2.600" ry="1.700"/><ellipse cx="41" cy="34" rx="2.200" ry="1.500"/></g><g fill="#201833"><circle cx="22" cy="20" r="2.500"/><circle cx="35" cy="20" r="2.500"/></g><path d="M24 27q4.500 4.500 9 0" fill="none" stroke="#201833" stroke-width="2.400" stroke-linecap="round"/><g fill="#ff8fa8" opacity=".7"><circle cx="18" cy="25" r="2.400"/><circle cx="39" cy="25" r="2.400"/></g></svg></span></p><button class="quiet" id="again">Play it again</button></div>
@@ -267,12 +310,14 @@ function paint(text) {
   }
   return out;
 }
+// every letter gets its own way in: scattered, dropped from above, or shrinking down from huge
+const flyFrom = (row, i) => { const k = row % 3, [x, y, r, z] = k === 0 ? [rnd(-3, 3), rnd(-2.6, 2.6), rnd(-240, 240), rnd(.2, 2.6)] : k === 1 ? [rnd(-.4, .4), rnd(-5, -2.5), rnd(-50, 50), 1] : [rnd(-.8, .8), rnd(-.5, .5), rnd(-25, 25), rnd(4, 6.5)]; return `--i:${i};--x:${x.toFixed(2)}em;--y:${y.toFixed(2)}em;--r:${r.toFixed()}deg;--z:${z.toFixed(2)}`; };
 function build(lines) {
   rows = parse(lines); code.replaceChildren();
   rows.forEach((r, i) => {
     const el = document.createElement('div'); el.className = 'line';
     const u = document.createElement('u'); u.textContent = i + 1; el.append(u);
-    r.chars = paint(r.text).map(([ch, c]) => { const b = document.createElement('b'); b.className = c; b.textContent = ch; el.append(b); return b; });
+    r.chars = paint(r.text).map(([ch, c]) => { const b = document.createElement('b'); b.className = c; b.textContent = ch; b.style.cssText = flyFrom(i, el.childElementCount); el.append(b); return b; });
     r.el = el; code.append(el);
   });
   mains = rows.filter((r, i) => i && !r.blank && !r.close); last = rows[rows.length - 1];
@@ -436,11 +481,77 @@ const sprite = (rgb, soft) => { const c = document.createElement('canvas'); c.wi
 const white = sprite('235,243,255'), tints = ['190,150,255', '120,225,230', '255,214,130', '255,140,190'].map(c => sprite(c, true)), hotDot = ['255,255,255', '139,233,255', '255,226,154'].map(c => sprite(c));
 const flakes = Array.from({ length: 190 }, (_, i) => { const z = i < 16 ? rnd(1.5, 2.4) : rnd(.15, 1); return { x: Math.random(), y: Math.random(), z, r: i < 16 ? rnd(9, 22) : z * rnd(1.6, 4.4), s: i < 16 ? tints[i % 4] : white, a: i < 16 ? rnd(.12, .3) : rnd(.35, .95), w: rnd(0, 6.3), extra: i > 120 }; });
 let sparks = [], fall = 1, flurry = 0;
-function spark(x, y, n) { if (calm) return; for (let i = 0; i < n && sparks.length < 700; i++) { const a = rnd(0, 6.3), v = rnd(15, 130); sparks.push({ x, y: y + rnd(-em * .4, em * .4), vx: Math.cos(a) * v, vy: Math.sin(a) * v - 25, l: 1, k: rnd(1, 2.4), r: rnd(1.5, 4), s: hotDot[i % 3] }); } }
-function burst(x, y) { if (calm) return; for (let i = 0; i < 280; i++) { const a = rnd(0, 6.3), v = rnd(.12, 1) * Math.max(W, H) * .7, r0 = rnd(5, 90); sparks.push({ x: x + Math.cos(a) * r0, y: y + Math.sin(a) * r0, vx: Math.cos(a) * v, vy: Math.sin(a) * v, l: 1, k: rnd(.6, 1.1), streak: true, c: ['#ffe29a', '#8be9ff', '#eef4ff', '#c79bff'][i % 4] }); } }
+function spark(x, y, n) { if (calm) return; for (let i = 0; i < n && sparks.length < 1100; i++) { const a = rnd(0, 6.3), v = rnd(15, 130); sparks.push({ x, y: y + rnd(-em * .4, em * .4), vx: Math.cos(a) * v, vy: Math.sin(a) * v - 25, l: 1, k: rnd(1, 2.4), r: rnd(1.5, 4), s: hotDot[i % 3] }); } }
+function burst(x, y) { if (calm) return; for (let i = 0; i < 420; i++) { const a = rnd(0, 6.3), v = rnd(.12, 1) * Math.max(W, H) * .7, r0 = rnd(5, 90); sparks.push({ x: x + Math.cos(a) * r0, y: y + Math.sin(a) * r0, vx: Math.cos(a) * v, vy: Math.sin(a) * v, l: 1, k: rnd(.6, 1.1), streak: true, c: ['#ffe29a', '#8be9ff', '#eef4ff', '#c79bff'][i % 4] }); } }
 
+/* ── the wild part: everything here moves on the beat of the song ── */
+const tempo = () => isSong ? [LEAD, SUNG / 6] : [0, BAR / 3];
+const stamp = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d')); return c; };
+const HEART = 'M24 42C10 30 3 23 3 13.500 3 1 19-2 24 9 29-2 45 1 45 13.500 45 23 38 30 24 42z', SPUD = 'M8 13C15 2 31 1 42 6c11 5 14 17 8 27-6 9-20 10-31 8C6 39 1 25 8 13z';
+const hearts = ['#ff4f7d', '#ff8fb3', '#e0315a'].map(c => stamp(96, 88, x => { x.scale(2, 2); x.fillStyle = c; x.fill(new Path2D(HEART)); }));
+const spud = stamp(112, 88, x => { x.scale(2, 2); x.fillStyle = '#d9a35f'; x.fill(new Path2D(SPUD)); x.fillStyle = '#201833'; for (const cx of [22, 35]) { x.beginPath(); x.arc(cx, 20, 2.5, 0, 7); x.fill(); } x.strokeStyle = '#201833'; x.lineWidth = 2.4; x.lineCap = 'round'; x.stroke(new Path2D('M24 27q4.500 4.500 9 0')); });
+const glyphs = [['{', '#8be9ff'], ['}', '#c79bff'], ['</>', '#5fe0c2'], ['*', '#eef4ff'], [';', '#ffe29a'], ['()', '#ff7eb0'], ['=>', '#78b4ff']].map(([s, c]) => stamp(128, 128, x => { x.font = '800 60px "JetBrains Mono",Consolas,monospace'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.shadowColor = c; x.shadowBlur = 18; x.fillStyle = c; x.fillText(s, 64, 64); }));
+const fire = ['255,226,154', '255,126,176', '139,233,255', '199,155,255', '95,224,194'].map(c => sprite(c));
+const deep = Array.from({ length: 120 }, (_, i) => ({ x: rnd(-1, 1), y: rnd(-1, 1), z: rnd(.05, 1), s: i < 24 ? glyphs[i % glyphs.length] : null }));
+let warp = 0, deepA = 1, pulse = 0, shake = 0, beatN = -1, spin = null, spins = 0, lite = false, lag = 16, boomed = false, rings = [], floats = [], comets = [], rockets = [];
+const tilt = { x: 0, v: 0 }, punch = { x: 0, v: 0 }, spring = (k, dt) => { k.v += (-k.x * 95 - k.v * 8) * dt; k.x += k.v * dt; };
+const ring = (x, y, v, c, w = 3) => { if (!calm && rings.length < 14) rings.push({ x, y, r: 8, v, l: 1, c, w }); };
+const comet = () => { if (!calm && comets.length < 8) comets.push({ x: rnd(-.1, .8) * W, y: rnd(-.1, .3) * H, v: rnd(.9, 1.5) * Math.max(W, H), a: rnd(.3, .62), l: 1 }); };
+const rocket = heart => { if (!calm && rockets.length < 8) rockets.push({ x: rnd(.1, .9) * W, y: H + 10, to: rnd(.1, .42) * H, heart, c: Math.random() * 5 | 0 }); };
+const float = (x, y, n = 1) => { if (!calm) for (let i = 0; i < n && floats.length < 60; i++) floats.push({ x: x + rnd(-50, 50), y: y + rnd(-20, 20), v: rnd(70, 190), w: rnd(0, 6.3), r: rnd(12, 30), a: rnd(-.5, .5), l: 1, k: rnd(.22, .45), s: Math.random() < .3 ? spud : hearts[Math.random() * 3 | 0] }); };
+function blast(x, y, c, heart) {
+  const n = lite ? 26 : 54; ring(x, y, 260, '#fff', 2);
+  for (let i = 0; i < n && sparks.length < 1100; i++) {
+    const a = i / n * 6.283; let vx, vy;
+    if (heart) { vx = 16 * Math.sin(a) ** 3 * 15; vy = -(13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)) * 15; }
+    else { const v = rnd(60, 330); vx = Math.cos(a) * v; vy = Math.sin(a) * v; }
+    sparks.push({ x, y, vx, vy, l: 1, k: rnd(.5, .85), r: rnd(3, 6), s: fire[heart ? 1 : (c + (i % 3 === 0)) % 5] });
+  }
+}
+function onBeat(n) {
+  const down = n % 3 === 0, done = app.classList.contains('done'); pulse = down ? 1 : .5;
+  if (done) { if (down) rocket(n % 2 === 0); if (n % 6 === 0) comet(); float(rnd(W / H > 1.25 ? .38 : .05, .95) * W, H + 20, lite ? 1 : 2); return; }
+  if (t > finish) return;
+  if (down) ring(caretX, caretY, 420, ['#8be9ff', '#ff7eb0', '#ffe29a', '#c79bff'][n / 3 & 3]);
+  if (n % 4 === 0) comet();
+  if (fx === 'beat') { float(caretX, caretY, 7); shake = 9; } else if (fx === 'flurry') { comet(); comet(); } else if (fx === 'sway') { tilt.v += n % 2 ? 130 : -130; } else if (fx === 'sun' && down) rocket();
+}
+function onLine(i) {
+  warp = Math.max(warp, .7); tilt.v += (i % 2 ? 1 : -1) * 135; punch.v += 1.1;
+  if (rows[i].fx === 'freeze') shake = 14;
+  if (i === 1 || rows[i - 1].blank) { spin = { at: t, axis: spins++ % 3 }; warp = 1.5; rocket(); rocket(); rocket(true); }
+}
+function drawDeep(dt) {
+  warp *= Math.exp(-dt * 1.7); deepA = mix(deepA, app.classList.contains('done') ? 0 : 1, 1 - Math.exp(-dt * 2));
+  if (deepA < .02) return;
+  const f = Math.max(W, H) * .32, v = (.07 + warp * .75) * (fx === 'freeze' ? .12 : 1), n = lite ? 60 : deep.length;
+  g.lineCap = 'round'; g.strokeStyle = '#bcd4ff';
+  for (let i = 0; i < n; i++) {
+    const p = deep[i], z0 = p.z; p.z -= dt * v;
+    if (p.z < .05) { p.z = 1; p.x = rnd(-1, 1); p.y = rnd(-1, 1); continue; }
+    const x = W / 2 + p.x / p.z * f, y = H / 2 + p.y / p.z * f; if (x < -80 || y < -80 || x > W + 80 || y > H + 80) { p.z = 1; continue; }
+    if (p.s) { const r = Math.min(54, 7 / p.z); g.globalAlpha = Math.min(.5, (1 - p.z) * .7) * deepA; g.drawImage(p.s, x - r, y - r, r * 2, r * 2); }
+    else { const zb = Math.min(1, z0 + v * .035), xb = W / 2 + p.x / zb * f, yb = H / 2 + p.y / zb * f; g.globalAlpha = (1 - p.z) * .75 * deepA; g.lineWidth = Math.min(3, .5 / p.z); g.beginPath(); g.moveTo(xb, yb); g.lineTo(x + .1, y); g.stroke(); }
+  }
+}
+function drawWild(dt) {
+  // a make-believe equalizer along the bottom
+  if (state === 'play' && t < finish + 1 && !calm) {
+    const n = lite ? 28 : 56, w = W / n;
+    for (let i = 0; i < n; i++) { const k = Math.abs(Math.sin(i * 1.7 + beatN * 2.3) * Math.cos(i * .53 - beatN)), h = H * (.012 + .13 * k * (.25 + pulse * .75)); g.globalAlpha = .34; g.fillStyle = ['#8be9ff', '#78b4ff', '#c79bff', '#ff7eb0'][i * 4 / n | 0]; g.fillRect(i * w + 2, H - h, w - 4, h); }
+  }
+  rings = rings.filter(r => (r.l -= dt * 1.25) > 0);
+  for (const r of rings) { r.r += r.v * dt; g.globalAlpha = r.l * .7; g.strokeStyle = r.c; g.lineWidth = r.w * r.l + .5; g.beginPath(); g.arc(r.x, r.y, r.r, 0, 6.3); g.stroke(); }
+  comets = comets.filter(c => (c.l -= dt * 1.1) > 0);
+  for (const c of comets) { const ux = Math.cos(c.a), uy = Math.sin(c.a); c.x += ux * c.v * dt; c.y += uy * c.v * dt; g.strokeStyle = '#eaf4ff'; for (const [len, w, a] of [[230, 1, .25], [120, 2, .45], [46, 3, .8]]) { g.globalAlpha = a * Math.min(1, c.l * 2); g.lineWidth = w; g.beginPath(); g.moveTo(c.x - ux * len, c.y - uy * len); g.lineTo(c.x, c.y); g.stroke(); } g.globalAlpha = Math.min(1, c.l * 2); g.drawImage(white, c.x - 9, c.y - 9, 18, 18); }
+  rockets = rockets.filter(r => { r.y -= dt * H * .95; if (r.y <= r.to) { blast(r.x, r.y, r.c, r.heart); return false; } g.globalAlpha = 1; g.drawImage(fire[r.c], r.x - 6, r.y - 6, 12, 12); g.globalAlpha = .5; g.strokeStyle = '#ffe29a'; g.lineWidth = 2; g.beginPath(); g.moveTo(r.x, r.y); g.lineTo(r.x, r.y + 60); g.stroke(); return true; });
+}
+function drawFloats(dt) {
+  floats = floats.filter(p => (p.l -= dt * p.k) > 0);
+  for (const p of floats) { p.y -= p.v * dt; p.w += dt * 3; g.save(); g.globalAlpha = Math.min(1, p.l * 2.5); g.translate(p.x + Math.sin(p.w) * 22, p.y); g.rotate(p.a + Math.sin(p.w * .8) * .4); const k = 1 + pulse * .25; g.drawImage(p.s, -p.r * k, -p.r * k * .9, p.r * 2 * k, p.r * 1.8 * k); g.restore(); }
+}
 function drawSnow(dt, px, py, now) {
-  g.clearRect(0, 0, W, H); g.globalCompositeOperation = 'lighter';
+  g.clearRect(0, 0, W, H); g.globalCompositeOperation = 'lighter'; if (!calm) drawDeep(dt); drawWild(dt);
   for (const f of flakes) {
     const sp = fall * (1 + flurry * 1.9);
     f.y += dt * sp * (.028 + f.z * .055) + py * f.z / H; f.x += dt * sp * Math.sin(now * .5 + f.w) * .012 + px * f.z / W + dt * flurry * .05 * f.z;
@@ -455,7 +566,7 @@ function drawSnow(dt, px, py, now) {
     if (p.streak) { p.vx *= 1 + dt * 1.6; p.vy *= 1 + dt * 1.6; g.globalAlpha = Math.min(1, p.l * 1.6); g.strokeStyle = p.c; g.lineWidth = 1.6; g.beginPath(); g.moveTo(p.x - (p.x - ox) * 3.2, p.y - (p.y - oy) * 3.2); g.lineTo(p.x, p.y); g.stroke(); }
     else { p.vx *= 1 - dt * 2.2; p.vy += dt * 26; g.globalAlpha = p.l; g.drawImage(p.s, p.x - p.r, p.y - p.r, p.r * 2, p.r * 2); }
   }
-  g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+  g.globalCompositeOperation = 'source-over'; drawFloats(dt); g.globalAlpha = 1;
 }
 
 /* ── camera ── */
@@ -472,15 +583,17 @@ function step(dt, now) {
     if (t >= r.at) at = i;
     if (n !== r.n) {
       for (let j = 0; j < len; j++) if ((j < n) !== (j < r.n)) r.chars[j].classList.toggle('on', j < n);
-      if (n > r.n && state === 'play' && i && n) spark(caretX, caretY, 4);
+      if (n > r.n && state === 'play' && i && n) spark(caretX, caretY, lite ? 4 : 9);
       r.n = n; r.el.classList.toggle('seen', n > 0);
     }
   });
   if (at !== cur || !rows[cur].el.classList.contains('now')) {
     cur = at; rows.forEach((r, i) => { r.el.classList.toggle('now', i === cur); r.el.classList.toggle('near', i !== cur && Math.abs(i - cur) < 4); });
-    fx = state === 'play' ? rows[cur].fx : ''; app.classList.toggle('sun', fx === 'sun' || (state === 'play' && !!rows[cur - 1]?.fx.includes('sun') && t < finish));
+    fx = state === 'play' ? rows[cur].fx : ''; app.dataset.fx = fx; if (state === 'play' && cur && !rows[cur].close && t > prevT) onLine(cur); app.classList.toggle('sun', fx === 'sun' || (state === 'play' && !!rows[cur - 1]?.fx.includes('sun') && t < finish));
   }
-  const r = rows[cur], cx = r.n * cw, cy = cur * lh;
+  const r = rows[cur], cx = r.n * cw, cy = cur * lh; r.el.classList.toggle('full', t > r.at + r.dur + .45);
+  const [lead, bt] = tempo(), bn = Math.floor((t - lead) / bt); if (state === 'play' && bn !== beatN) { if (bn === beatN + 1 && bn >= 0) onBeat(bn); beatN = bn; }
+  pulse *= Math.exp(-dt * 5); shake *= Math.exp(-dt * 6); spring(tilt, dt); spring(punch, dt);
   caret.style.transform = `translate(${cx}px,${cy}px)`; band.style.transform = `translateY(${cy}px)`;
 
   // effects
@@ -497,15 +610,18 @@ function step(dt, now) {
     tx = start + over + (W / 2 - left) / s;
   }
   if (out) { s = Math.min(1, H * .8 / (rows.length * lh), W * .86 / (30 * cw)); rx = 6; ry = -10; rz = 4; ty = rows.length * lh / 2; tx = 14 * cw; fy = .5; }
-  if (fx === 'sway') { ry += Math.sin(t * Math.PI * 2 / (BAR * 2)) * 11; rz += Math.cos(t * Math.PI * 2 / (BAR * 2)) * 4; }
+  if (fx === 'sway') { const w = (t - lead) * Math.PI / (bt * 3); ry += Math.sin(w) * 20; rz += Math.cos(w) * 9; }
   const quick = 1 - Math.exp(-dt * (fx === 'freeze' ? 1.6 : 4.2)), slow = 1 - Math.exp(-dt * (out ? 1.7 : fx === 'freeze' ? .9 : 2.5)), ox = cam.x, oy = cam.y;
   cam.x = mix(cam.x, tx, quick); cam.y = mix(cam.y, ty, quick); cam.s = mix(cam.s, s, slow); cam.fy = mix(cam.fy, fy, slow);
   cam.rx = mix(cam.rx, rx, slow); cam.ry = mix(cam.ry, ry, slow); cam.rz = mix(cam.rz, rz, slow);
-  const q = calm ? 0 : 1;
-  world.style.transform = `translate3d(${W / 2}px,${H * cam.fy}px,0) rotateX(${(cam.rx + Math.sin(now * .7) * 1.2) * q}deg) rotateY(${(cam.ry + Math.sin(now * .5) * 1.6) * q}deg) rotateZ(${cam.rz * q}deg) scale(${cam.s * (1 + zoomKick * q)}) translate(${-cam.x}px,${-cam.y}px)`;
+  const q = calm ? 0 : 1, turn = [0, 0, 0];
+  if (spin) { const k = (t - spin.at) / 1.05; if (k < 0 || k >= 1) spin = null; else turn[spin.axis] = 360 * (1 - (1 - k) ** 3) * (spins % 2 ? 1 : -1); }
+  const jx = shake * Math.sin(now * 71) * q, jy = shake * Math.cos(now * 57) * q;
+  world.style.transform = `translate3d(${W / 2 + jx}px,${H * cam.fy + jy}px,0) rotateX(${(cam.rx + Math.sin(now * .9) * 2.4 + turn[1]) * q}deg) rotateY(${(cam.ry + Math.sin(now * .7) * 3.4 + tilt.x * .8 + turn[2]) * q}deg) rotateZ(${(cam.rz + tilt.x * .55 + turn[0]) * q}deg) scale(${cam.s * (1 + (zoomKick * 1.8 + punch.x + pulse * .022) * q)}) translate(${-cam.x}px,${-cam.y}px)`;
   const b = caret.getBoundingClientRect(); caretX = b.left + b.width / 2; caretY = b.top + b.height / 2;
 
-  if (state === 'play' && t > finish + .55 && !burstDone) { burstDone = true; burst(W / 2, H / 2); }
+  if (state === 'play' && t > finish + .55 && !burstDone) { burstDone = true; burst(W / 2, H / 2); shake = 20; warp = 2; for (const [v, c] of [[900, '#ffe29a'], [650, '#ff7eb0'], [420, '#8be9ff']]) ring(W / 2, H / 2, v, c, 7); }
+  const boom = state === 'play' && t > finish + 1.9; if (boom !== boomed) { boomed = boom; code.classList.toggle('boom', boom); if (boom && t < finish + 3) { burst(W / 2, H / 2); shake = 16; for (let i = 0; i < 5; i++) rocket(i % 2 === 0); for (let i = 0; i < 24; i++) float(rnd(W / H > 1.25 ? .38 : .05, .95) * W, H * rnd(.5, 1.05)); } }
   app.classList.toggle('done', state === 'play' && t > finish + 3);
   if (app.classList.contains('done')) flurry = Math.max(flurry, .25);
   drawSnow(dt, calm ? 0 : clamp((ox - cam.x) * cam.s * .35, -40, 40), calm ? 0 : clamp((oy - cam.y) * cam.s * .35, -40, 40), now);
@@ -517,7 +633,8 @@ let caretX = 0, caretY = 0;
 let paused = false, was = performance.now(), silent = false;
 const icon = () => { $('ppi').setAttribute('d', paused ? 'M4 2v14l11-7z' : 'M4 2h4v14H4zM10 2h4v14h-4z'); $('pp').setAttribute('aria-label', paused ? 'Play' : 'Pause'); };
 function frame(ms) {
-  const dt = Math.min(.1, (ms - was) / 1000); was = ms;
+  const gap = ms - was, dt = Math.min(.1, gap / 1000); was = ms;
+  if (gap < 250) { lag = mix(lag, gap, .03); if (!lite && ms > 6000 && lag > 42) { lite = true; app.classList.add('lite'); } } // slower phones get a lighter show
   if (state === 'play' && !paused) {
     if (tube && music.paused && t < finish + 2) { /* the video is loading or showing an ad: wait for it */ }
     else if (silent || music.paused) t += dt;
@@ -531,7 +648,7 @@ function frame(ms) {
 }
 let dragging = false;
 function jump(to) { t = prevT = to; burstDone = t > finish + .55; music.volume = 1; try { music.currentTime = from + to; } catch {} }
-function begin() { state = 'play'; app.classList.add('play'); app.classList.remove('blink'); rows[cur].el.classList.remove('now'); $('hint').textContent = 'Best with the sound on'; }
+function begin() { state = 'play'; app.classList.add('play'); app.classList.remove('blink'); rows[cur].el.classList.remove('now'); warp = 2.2; for (const v of [300, 520, 760]) ring(W / 2, H * .6, v, '#ffe29a', 5); $('hint').textContent = 'Best with the sound on'; }
 let starting = false;
 function onTube(s) { // someone used the video's own buttons
   if (s === 1 && state === 'gate' && !starting && !syncing && location.hash !== '#sync') begin();
@@ -576,8 +693,12 @@ if (location.hash === '#sync') ready.then(() => {
   if (isSong) { syncing = true; say('Time the lines to your song. Tap once for each line as it plays.', tube ? 'YouTube video' : EDIT.song, 'Start the song'); }
   else { say('Put your song in this folder first, named exactly:', EDIT.song, 'Reload'); $('sy3').onclick = () => location.reload(); }
 });
+{ // the title at the end, one letter at a time
+  const h = document.querySelector('#words h2'), text = h.textContent; let i = 0; h.setAttribute('aria-label', text);
+  h.innerHTML = text.split(' ').map(w => `<span aria-hidden="true">${[...w].map(c => `<i style="--i:${i++};--r:${rnd(-200, 200).toFixed()}deg">${c}</i>`).join('')}</span>`).join(' ');
+}
 requestAnimationFrame(frame);
-window.__lynn = { jump, get t() { return t; }, get finish() { return finish; }, get music() { return music; }, get mains() { return mains; }, get tube() { return tube; }, ready };
+window.__lynn = { jump, get t() { return t; }, get finish() { return finish; }, get music() { return music; }, get mains() { return mains; }, get tube() { return tube; }, get lite() { return lite; }, get lag() { return lag; }, ready };
 }
 </script>
 </body>
