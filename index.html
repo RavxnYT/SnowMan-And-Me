@@ -61,8 +61,10 @@ body{margin:0;overflow:hidden;background:#04050c;color:var(--snow);font:500 16px
 #pair{transform:translateY(46px);transition:transform 3s cubic-bezier(.16,.8,.24,1)}
 .done #pair{transform:none}
 #words{position:absolute;left:0;right:0;top:max(7vh,calc(env(safe-area-inset-top,0px) + 24px));padding:0 24px;text-align:center}
-#words h2{margin:0 0 12px;font-weight:800;font-size:clamp(36px,10.5vw,54px);line-height:1.05;letter-spacing:-.03em}
-#words p{margin:0 auto;max-width:30ch;color:#dbe6ff}
+#words h2{margin:0 0 12px;font-weight:800;font-size:clamp(28px,9vw,54px);line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
+.icons{display:inline-flex;gap:8px;vertical-align:-.35em;white-space:nowrap}
+.icons svg{position:static!important;width:auto!important;height:1.6em!important}
+#words p{margin:0 auto;max-width:30ch;color:#dbe6ff;text-wrap:balance}
 #words button{margin-top:20px}
 @media (min-aspect-ratio:5/4){
   #words{right:auto;top:50%;transform:translateY(-58%);width:35vw;padding:0 0 0 max(5vw,env(safe-area-inset-left,0px));text-align:left}
@@ -161,7 +163,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-o
       </g>
       <path d="M330 838q70-40 130-42 40 0 70 4 70 8 130-2 40-8 90 2 70 10 130 38-120 26-280 24t-270-24z" fill="#dbe5ff"/><path d="M440 803q46-12 92-2t128-3 84 6q-40-2-84 5t-128 3-92-9z" fill="#fff" opacity=".8"/>
     </svg>
-    <div id="words"><h2>Lynn + me</h2><p>winter(lynn) finished running. Still in love with you.</p><button class="quiet" id="again">Play it again</button></div>
+    <div id="words"><h2>Wifey + Potatos</h2><p>Will always be in love with you! <span class="icons"><svg viewBox="0 0 48 44" role="img" aria-label="heart"><path d="M24 42C10 30 3 23 3 13.500 3 1 19-2 24 9 29-2 45 1 45 13.500 45 23 38 30 24 42z" fill="#e0315a"/><path d="M10 13q1-6 6-6" fill="none" stroke="#ff9db1" stroke-width="3.500" stroke-linecap="round"/></svg><svg viewBox="0 0 56 44" role="img" aria-label="potato"><path d="M8 13C15 2 31 1 42 6c11 5 14 17 8 27-6 9-20 10-31 8C6 39 1 25 8 13z" fill="#d9a35f"/><path d="M11 15C17 6 28 4 38 7" fill="none" stroke="#f3cd94" stroke-width="3.500" stroke-linecap="round"/><g fill="#a87338"><ellipse cx="14" cy="28" rx="2.600" ry="1.700"/><ellipse cx="43" cy="14" rx="2.600" ry="1.700"/><ellipse cx="41" cy="34" rx="2.200" ry="1.500"/></g><g fill="#201833"><circle cx="22" cy="20" r="2.500"/><circle cx="35" cy="20" r="2.500"/></g><path d="M24 27q4.500 4.500 9 0" fill="none" stroke="#201833" stroke-width="2.400" stroke-linecap="round"/><g fill="#ff8fa8" opacity=".7"><circle cx="18" cy="25" r="2.400"/><circle cx="39" cy="25" r="2.400"/></g></svg></span></p><button class="quiet" id="again">Play it again</button></div>
   </section>
 
   <canvas id="snow"></canvas>
