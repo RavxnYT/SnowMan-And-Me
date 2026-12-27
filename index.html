@@ -19,12 +19,6 @@ body{margin:0;overflow:hidden;background:#04050c;color:var(--snow);font:500 16px
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:pre}
 #app{position:fixed;inset:0;overflow:hidden;overflow:clip}
 
-/* light */
-.glow{position:absolute;inset:-30%;pointer-events:none}
-#g1{background:radial-gradient(38% 34% at 30% 28%,#43207f8c,transparent),radial-gradient(44% 40% at 74% 52%,#123c7a8c,transparent)}
-#g2{background:radial-gradient(60% 46% at 60% 78%,#ff9a5a73,#ff5f7a33 50%,transparent 75%);opacity:0;transition:opacity 2.2s}
-.sun #g2{opacity:1}
-
 /* the editor */
 #stage{overflow:hidden;overflow:clip;transition:opacity 1.4s}
 #world{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;font-weight:700;line-height:1.66;white-space:nowrap}
@@ -41,29 +35,14 @@ body{margin:0;overflow:hidden;background:#04050c;color:var(--snow);font:500 16px
 .line.now{opacity:1}
 .line u{position:absolute;right:100%;margin-right:2.1em;top:.75em;font-size:.45em;font-weight:500;color:#7284b3;text-decoration:none;opacity:0}
 .line.seen u{opacity:1}
-.line b{font-weight:inherit;opacity:0;display:inline-block;white-space:pre}
-.line b.on{opacity:1}
-.now b.on{animation:fly .6s cubic-bezier(.18,1.35,.4,1),hot .8s ease-out;text-shadow:0 0 .42em color-mix(in srgb,currentColor 55%,transparent)}
-.line b.her.on{text-shadow:0 0 .1em #fff6,0 0 .6em #ffd36bcc}
-@keyframes fly{from{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(var(--z))}}
-.now.full b.on{animation:wave calc(var(--bt)*2) ease-in-out calc(var(--i)*38ms) infinite}
-@keyframes wave{0%,60%,100%{transform:none}25%{transform:translateY(-.2em) rotate(-5deg) scale(1.1)}42%{transform:translateY(.05em)}}
-#code.boom b{animation:none;transition:transform 1.5s cubic-bezier(.1,.7,.3,1),opacity 1.3s;transform:translate(calc(var(--x)*9),calc(var(--y)*9)) rotate(calc(var(--r)*4)) scale(2.2);opacity:0}
+.line .tx{visibility:hidden}.line.typed .tx{visibility:visible}
+.line .her{text-shadow:0 0 .1em #fff6,0 0 .6em #ffd36bcc}
+#code.boom .tx{visibility:hidden!important}
 #band::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#fff0 46%,#ffffff2e 50%,#fff0 54%);animation:gleam 2.6s linear infinite}
 @keyframes gleam{from{transform:translateX(-30%)}to{transform:translateX(30%)}}
-.aur{position:absolute;inset:-40%;pointer-events:none;opacity:.55;animation:drift 13s ease-in-out infinite alternate}
-#a1{background:radial-gradient(46% 12% at 42% 36%,#2fe0b85c,transparent),radial-gradient(38% 10% at 62% 44%,#8a5cff6b,transparent)}
-#a2{background:radial-gradient(40% 11% at 60% 60%,#ff5fa84d,transparent),radial-gradient(44% 9% at 36% 52%,#3f9bff5c,transparent);animation-duration:9s;animation-direction:alternate-reverse}
-@keyframes drift{from{transform:rotate(-16deg) scale(1)}to{transform:rotate(14deg) scale(1.3)}}
-#rays{position:absolute;left:50%;top:50%;width:220vmax;height:220vmax;margin:-110vmax;pointer-events:none;opacity:0;transition:opacity 1s;background:repeating-conic-gradient(#ffd98a24 0 7deg,#ffd98a00 11deg 20deg);-webkit-mask:radial-gradient(#000,transparent 62%);mask:radial-gradient(#000,transparent 62%);animation:turn 26s linear infinite}
-@keyframes turn{to{transform:rotate(1turn)}}
-[data-fx=sun] #rays{opacity:1}
-#frost{pointer-events:none;opacity:0;transition:opacity .5s;background:radial-gradient(closest-side,#fff0 62%,#bfe6ff1f 84%,#e6f6ff47 100%);box-shadow:inset 0 0 12vmin #cdeaff6b}
-[data-fx=freeze] #frost{opacity:1}
-@keyframes hot{from{color:#fff;text-shadow:0 0 .12em #fff,0 0 .8em currentColor}}
 .t-key{color:var(--violet)}.t-str{color:#ffe9b8}.t-num{color:#ffb27a}.t-pun{color:var(--teal)}.t-dot{color:var(--snow)}
 .t-fn{color:var(--blue)}.t-a{color:var(--pink)}.t-b{color:var(--cyan)}.t-com{color:#cfdcff}.her{color:var(--gold)}
-#caret{position:absolute;left:0;top:0;width:.07em;height:1.2em;margin-top:.23em;background:#fff;border-radius:1px;box-shadow:0 0 .3em #fff,0 0 .9em var(--cyan)}
+#caret{position:absolute;left:0;top:0;width:.07em;height:1.2em;margin-top:.23em;background:#fff;border-radius:1px;box-shadow:0 0 .3em #fff,0 0 .9em var(--cyan);will-change:transform}
 .blink #caret{animation:blink 1.1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 #shade{pointer-events:none;background:linear-gradient(#04050c 0,#04050c00 30%,#04050c00 74%,#04050ccc 100%)}
@@ -73,32 +52,18 @@ body{margin:0;overflow:hidden;background:#04050c;color:var(--snow);font:500 16px
 .done #end{opacity:1;visibility:visible;transition:opacity 2.4s}
 .done #stage,.done #shade{opacity:0}
 #end svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-#dance,.hd,.hat,#love,.tree use{transform-box:view-box}
-.done #dance{animation:dance calc(var(--bt)*4) ease-in-out infinite;transform-origin:50% 89%}
-@keyframes dance{0%,100%{transform:rotate(-3.4deg)}12.5%{transform:rotate(-2deg) translateY(-26px)}25%{transform:none}50%{transform:rotate(3.4deg)}62.5%{transform:rotate(2deg) translateY(-26px)}75%{transform:none}}
-.done .hd{animation:nod calc(var(--bt)*2) ease-in-out infinite alternate}
-#hd1{transform-origin:505px 562px}#hd2{transform-origin:695px 562px;animation-direction:alternate-reverse!important}
-@keyframes nod{from{transform:rotate(-10deg)}to{transform:rotate(10deg)}}
-.done .hat{animation:tip calc(var(--bt)*8) ease-in-out infinite;transform-origin:695px 484px}
-@keyframes tip{0%,70%,100%{transform:none}78%{transform:translateY(-58px) rotate(-22deg)}86%{transform:translateY(-64px) rotate(200deg)}94%{transform:translateY(-6px) rotate(360deg)}94.1%{transform:translateY(-6px)}}
-.done #love{animation:thump var(--bt) ease-out infinite;transform-origin:600px 560px}
-@keyframes thump{0%{transform:scale(1.42)}100%{transform:scale(1)}}
-.done #halo2{animation:glow calc(var(--bt)*3) ease-out infinite;transform-box:fill-box;transform-origin:center}
-@keyframes glow{0%{transform:scale(1.22)}100%{transform:scale(1)}}
-.tree use{transform-box:fill-box;transform-origin:50% 100%}
-.done .tree use{animation:lean calc(var(--bt)*4) ease-in-out infinite alternate}
-.done .tree use:nth-child(2n){animation-direction:alternate-reverse}
-@keyframes lean{from{transform:rotate(-3.5deg)}to{transform:rotate(3.5deg)}}
 #words h2 span{display:inline-block;white-space:nowrap}
-#words h2 i{display:inline-block;font-style:normal}
+#words h2 i{display:inline-block;font-style:normal;position:relative}
+#words h2 i::after{content:attr(data-c);position:absolute;inset:0;color:var(--gold);opacity:0}
+.done #words h2 i::after{animation:tint calc(var(--bt)*4) ease-in-out calc(1.8s + var(--i)*70ms) infinite}
+@keyframes tint{0%,40%,100%{opacity:0}18%{opacity:1}}
 .done #words h2 i{animation:drop .9s cubic-bezier(.2,1.5,.4,1) calc(.5s + var(--i)*70ms) backwards,hop calc(var(--bt)*4) ease-in-out calc(1.8s + var(--i)*70ms) infinite}
 @keyframes drop{from{transform:translateY(-70vh) rotate(var(--r)) scale(2.4);opacity:0}}
-@keyframes hop{0%,40%,100%{transform:none;color:var(--snow)}18%{transform:translateY(-.3em) rotate(-7deg) scale(1.12);color:var(--gold)}}
+@keyframes hop{0%,40%,100%{transform:none}18%{transform:translateY(-.3em) rotate(-7deg) scale(1.12)}}
+@keyframes thump{0%{transform:scale(1.42)}100%{transform:scale(1)}}
 .done .icons svg:first-child{animation:thump var(--bt) ease-out infinite}
 .done .icons svg:last-child{animation:roll calc(var(--bt)*4) ease-in-out infinite}
 @keyframes roll{0%,100%{transform:rotate(-16deg)}25%{transform:translateY(-.35em)}50%{transform:rotate(16deg)}75%{transform:translateY(-.35em) rotate(180deg)}}
-#pair{transform:translateY(46px);transition:transform 3s cubic-bezier(.16,.8,.24,1)}
-.done #pair{transform:none}
 #words{position:absolute;left:0;right:0;top:max(7vh,calc(env(safe-area-inset-top,0px) + 24px));padding:0 24px;text-align:center}
 #words h2{margin:0 0 12px;font-weight:800;font-size:clamp(28px,9vw,54px);line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
 .icons{display:inline-flex;gap:8px;vertical-align:-.35em;white-space:nowrap}
@@ -121,9 +86,11 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-o
 .go:hover{transform:translateY(-2px);box-shadow:0 0 60px #ffd36b8c}
 .go:disabled{opacity:.55;cursor:progress}
 .go svg{width:16px;height:16px}
-#gate .go:enabled{animation:call 1.5s ease-in-out infinite}
-@keyframes call{50%{transform:scale(1.07);box-shadow:0 0 78px #ffd36bb3}}
-.lite .now.full b.on,.lite .tree use{animation:none!important}
+.go{position:relative}.go::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 78px #ffd36bb3;opacity:0;pointer-events:none}
+#app:not(.play) .go:enabled{animation:call 1.5s ease-in-out infinite}
+#app:not(.play) .go:enabled::after{animation:lit 1.5s ease-in-out infinite}
+@keyframes call{50%{transform:scale(1.07)}}
+@keyframes lit{50%{opacity:1}}
 .quiet{padding:0 20px;border-radius:10px;background:#0c1738b3;box-shadow:inset 0 0 0 1px #b9ccff66}
 .quiet:hover{background:#1a2a5ccc}
 #gate{position:absolute;left:0;right:0;top:57%;padding:0 24px;text-align:center;transition:opacity .6s,visibility 0s .6s}
@@ -141,7 +108,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-o
 #seek::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;margin-top:-5px;border-radius:50%;background:var(--gold)}
 #seek::-moz-range-thumb{width:13px;height:13px;border:0;border-radius:50%;background:var(--gold)}
 
-#tube{position:absolute;right:0;bottom:0;width:320px;height:200px;overflow:hidden;opacity:0;pointer-events:none}
+#tube{position:absolute;right:0;bottom:0;width:200px;height:200px;overflow:hidden;opacity:0;pointer-events:none}
 #tube iframe{display:block;width:100%;height:100%;border:0}
 
 /* timing helper, only at index.html#sync */
@@ -155,13 +122,12 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-o
 <body>
 <div id="app" class="blink">
   <h1 class="sr">For Lynn</h1>
-  <div class="glow" id="g1"></div><div class="glow" id="g2"></div>
-  <div class="aur" id="a1"></div><div class="aur" id="a2"></div><div id="rays"></div>
+  <canvas id="bg"></canvas>
   <div id="stage" class="fill"><div id="world" aria-hidden="true">
     <div id="chrome"><div class="bar">for-lynn.ts</div><div class="tabs"><span>for-lynn.ts &nbsp;×</span><span>{} winter.json</span></div><div>us &nbsp;›&nbsp; for-lynn.ts &nbsp;›&nbsp; winter</div></div>
     <div id="band"></div><div id="guide"></div><div id="code"></div><div id="caret"></div>
   </div></div>
-  <div id="shade" class="fill"></div><div id="frost" class="fill"></div>
+  <div id="shade" class="fill"></div>
 
   <section id="end" class="fill" aria-label="The ending">
     <svg viewBox="0 0 1200 900" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Two snowmen holding hands on a snowy hill in front of a big moon">
@@ -206,6 +172,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-o
       </g></g>
       <path d="M330 838q70-40 130-42 40 0 70 4 70 8 130-2 40-8 90 2 70 10 130 38-120 26-280 24t-270-24z" fill="#dbe5ff"/><path d="M440 803q46-12 92-2t128-3 84 6q-40-2-84 5t-128 3-92-9z" fill="#fff" opacity=".8"/>
     </svg>
+    <canvas id="set"></canvas><canvas id="cast"></canvas>
     <div id="words"><h2>Wifey + Potatos</h2><p>Will always be in love with you! <span class="icons"><svg viewBox="0 0 48 44" role="img" aria-label="heart"><path d="M24 42C10 30 3 23 3 13.500 3 1 19-2 24 9 29-2 45 1 45 13.500 45 23 38 30 24 42z" fill="#e0315a"/><path d="M10 13q1-6 6-6" fill="none" stroke="#ff9db1" stroke-width="3.500" stroke-linecap="round"/></svg><svg viewBox="0 0 56 44" role="img" aria-label="potato"><path d="M8 13C15 2 31 1 42 6c11 5 14 17 8 27-6 9-20 10-31 8C6 39 1 25 8 13z" fill="#d9a35f"/><path d="M11 15C17 6 28 4 38 7" fill="none" stroke="#f3cd94" stroke-width="3.500" stroke-linecap="round"/><g fill="#a87338"><ellipse cx="14" cy="28" rx="2.600" ry="1.700"/><ellipse cx="43" cy="14" rx="2.600" ry="1.700"/><ellipse cx="41" cy="34" rx="2.200" ry="1.500"/></g><g fill="#201833"><circle cx="22" cy="20" r="2.500"/><circle cx="35" cy="20" r="2.500"/></g><path d="M24 27q4.500 4.500 9 0" fill="none" stroke="#201833" stroke-width="2.400" stroke-linecap="round"/><g fill="#ff8fa8" opacity=".7"><circle cx="18" cy="25" r="2.400"/><circle cx="39" cy="25" r="2.400"/></g></svg></span></p><button class="quiet" id="again">Play it again</button></div>
   </section>
 
@@ -311,13 +278,14 @@ function paint(text) {
   return out;
 }
 // every letter gets its own way in: scattered, dropped from above, or shrinking down from huge
-const flyFrom = (row, i) => { const k = row % 3, [x, y, r, z] = k === 0 ? [rnd(-3, 3), rnd(-2.6, 2.6), rnd(-240, 240), rnd(.2, 2.6)] : k === 1 ? [rnd(-.4, .4), rnd(-5, -2.5), rnd(-50, 50), 1] : [rnd(-.8, .8), rnd(-.5, .5), rnd(-25, 25), rnd(4, 6.5)]; return `--i:${i};--x:${x.toFixed(2)}em;--y:${y.toFixed(2)}em;--r:${r.toFixed()}deg;--z:${z.toFixed(2)}`; };
+const flyFrom = row => { const k = row % 3; return k === 0 ? [rnd(-3, 3), rnd(-2.6, 2.6), rnd(-240, 240), rnd(.2, 2.6)] : k === 1 ? [rnd(-.4, .4), rnd(-5, -2.5), rnd(-50, 50), 1] : [rnd(-.8, .8), rnd(-.5, .5), rnd(-25, 25), rnd(4, 6.5)]; };
 function build(lines) {
   rows = parse(lines); code.replaceChildren();
   rows.forEach((r, i) => {
     const el = document.createElement('div'); el.className = 'line';
     const u = document.createElement('u'); u.textContent = i + 1; el.append(u);
-    r.chars = paint(r.text).map(([ch, c]) => { const b = document.createElement('b'); b.className = c; b.textContent = ch; b.style.cssText = flyFrom(i, el.childElementCount); el.append(b); return b; });
+    const tx = document.createElement('span'); tx.className = 'tx'; el.append(tx); let run = null;
+    r.chars = paint(r.text).map(([ch, c]) => { if (!run || run.className !== c) { run = document.createElement('span'); run.className = c; tx.append(run); } run.textContent += ch; const [x, y, a, z] = flyFrom(i); return { ch, c, x, y, a, z }; });
     r.el = el; code.append(el);
   });
   mains = rows.filter((r, i) => i && !r.blank && !r.close); last = rows[rows.length - 1];
@@ -430,7 +398,7 @@ const openTube = id => new Promise((ok, no) => {
   s.src = 'https://www.youtube.com/iframe_api'; s.onerror = fail;
   window.onYouTubeIframeAPIReady = () => {
     $('tube').hidden = false;
-    y = new YT.Player('yt', { width: '100%', height: '100%', videoId: id, playerVars: { playsinline: 1, rel: 0, cc_load_policy: 1, cc_lang_pref: 'en', start: Math.floor(from), origin: location.origin }, events: {
+    y = new YT.Player('yt', { width: '100%', height: '100%', videoId: id, playerVars: { playsinline: 1, rel: 0, start: Math.floor(from), origin: location.origin }, events: {
       onError: fail,
       onStateChange: e => { if (e.data === 1) { waiting.forEach(f => f()); waiting = []; } onTube(e.data); },
       onReady: () => { clearTimeout(late); y.getIframe().tabIndex = -1; ok({
@@ -467,9 +435,11 @@ const ready = (async () => {
 /* ── size ── */
 const cv = $('snow'), g = cv.getContext('2d');
 let W = 0, H = 0, em = 40, cw = 24, lh = 66;
+let D = 1, resized = true, Q = 0; // D: canvas pixels per screen pixel, Q: how much we are saving (0 = everything on)
+const QD = [1, .86, .74, .74], QN = [1, .75, .5, .35];
+function crisp() { D = Math.min(devicePixelRatio || 1, 2, Math.sqrt(2.1e6 / Math.max(1, W * H))) * QD[Q]; cv.width = Math.round(W * D); cv.height = Math.round(H * D); }
 function size() {
-  W = app.clientWidth; H = app.clientHeight; const d = Math.min(devicePixelRatio || 1, 2);
-  cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0);
+  W = app.clientWidth; H = app.clientHeight; crisp(); resized = true;
   em = Math.max(24, Math.min(W * .045 + 14, H * .085, 68)); world.style.fontSize = em + 'px'; lh = em * 1.66;
   $('stage').style.perspective = Math.max(700, W * .95) + 'px';
   const probe = document.createElement('span'); probe.textContent = '0'.repeat(50); probe.style.position = 'absolute'; world.append(probe); cw = probe.offsetWidth / 50; probe.remove();
@@ -482,25 +452,25 @@ const white = sprite('235,243,255'), tints = ['190,150,255', '120,225,230', '255
 const flakes = Array.from({ length: 190 }, (_, i) => { const z = i < 16 ? rnd(1.5, 2.4) : rnd(.15, 1); return { x: Math.random(), y: Math.random(), z, r: i < 16 ? rnd(9, 22) : z * rnd(1.6, 4.4), s: i < 16 ? tints[i % 4] : white, a: i < 16 ? rnd(.12, .3) : rnd(.35, .95), w: rnd(0, 6.3), extra: i > 120 }; });
 let sparks = [], fall = 1, flurry = 0;
 function spark(x, y, n) { if (calm) return; for (let i = 0; i < n && sparks.length < 1100; i++) { const a = rnd(0, 6.3), v = rnd(15, 130); sparks.push({ x, y: y + rnd(-em * .4, em * .4), vx: Math.cos(a) * v, vy: Math.sin(a) * v - 25, l: 1, k: rnd(1, 2.4), r: rnd(1.5, 4), s: hotDot[i % 3] }); } }
-function burst(x, y) { if (calm) return; for (let i = 0; i < 420; i++) { const a = rnd(0, 6.3), v = rnd(.12, 1) * Math.max(W, H) * .7, r0 = rnd(5, 90); sparks.push({ x: x + Math.cos(a) * r0, y: y + Math.sin(a) * r0, vx: Math.cos(a) * v, vy: Math.sin(a) * v, l: 1, k: rnd(.6, 1.1), streak: true, c: ['#ffe29a', '#8be9ff', '#eef4ff', '#c79bff'][i % 4] }); } }
+function burst(x, y) { if (calm) return; for (let i = 0; i < 420; i++) { const a = rnd(0, 6.3), v = rnd(.12, 1) * Math.max(W, H) * .7, r0 = rnd(5, 90); sparks.push({ x: x + Math.cos(a) * r0, y: y + Math.sin(a) * r0, vx: Math.cos(a) * v, vy: Math.sin(a) * v, l: 1, k: rnd(.6, 1.1), streak: true, c: i % 4 }); } }
 
 /* ── the wild part: everything here moves on the beat of the song ── */
 const tempo = () => isSong ? [LEAD, SUNG / 6] : [0, BAR / 3];
-const stamp = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d')); return c; };
+const stamp = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d', { willReadFrequently: true })); return c; };
 const HEART = 'M24 42C10 30 3 23 3 13.500 3 1 19-2 24 9 29-2 45 1 45 13.500 45 23 38 30 24 42z', SPUD = 'M8 13C15 2 31 1 42 6c11 5 14 17 8 27-6 9-20 10-31 8C6 39 1 25 8 13z';
 const hearts = ['#ff4f7d', '#ff8fb3', '#e0315a'].map(c => stamp(96, 88, x => { x.scale(2, 2); x.fillStyle = c; x.fill(new Path2D(HEART)); }));
 const spud = stamp(112, 88, x => { x.scale(2, 2); x.fillStyle = '#d9a35f'; x.fill(new Path2D(SPUD)); x.fillStyle = '#201833'; for (const cx of [22, 35]) { x.beginPath(); x.arc(cx, 20, 2.5, 0, 7); x.fill(); } x.strokeStyle = '#201833'; x.lineWidth = 2.4; x.lineCap = 'round'; x.stroke(new Path2D('M24 27q4.500 4.500 9 0')); });
 const glyphs = [['{', '#8be9ff'], ['}', '#c79bff'], ['</>', '#5fe0c2'], ['*', '#eef4ff'], [';', '#ffe29a'], ['()', '#ff7eb0'], ['=>', '#78b4ff']].map(([s, c]) => stamp(128, 128, x => { x.font = '800 60px "JetBrains Mono",Consolas,monospace'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.shadowColor = c; x.shadowBlur = 18; x.fillStyle = c; x.fillText(s, 64, 64); }));
 const fire = ['255,226,154', '255,126,176', '139,233,255', '199,155,255', '95,224,194'].map(c => sprite(c));
 const deep = Array.from({ length: 120 }, (_, i) => ({ x: rnd(-1, 1), y: rnd(-1, 1), z: rnd(.05, 1), s: i < 24 ? glyphs[i % glyphs.length] : null }));
-let warp = 0, deepA = 1, pulse = 0, shake = 0, beatN = -1, spin = null, spins = 0, lite = false, lag = 16, boomed = false, rings = [], floats = [], comets = [], rockets = [];
+let warp = 0, deepA = 1, pulse = 0, shake = 0, beatN = -1, spin = null, spins = 0, boomed = false, isDone = false, rings = [], floats = [], comets = [], rockets = [];
 const tilt = { x: 0, v: 0 }, punch = { x: 0, v: 0 }, spring = (k, dt) => { k.v += (-k.x * 95 - k.v * 8) * dt; k.x += k.v * dt; };
 const ring = (x, y, v, c, w = 3) => { if (!calm && rings.length < 14) rings.push({ x, y, r: 8, v, l: 1, c, w }); };
 const comet = () => { if (!calm && comets.length < 8) comets.push({ x: rnd(-.1, .8) * W, y: rnd(-.1, .3) * H, v: rnd(.9, 1.5) * Math.max(W, H), a: rnd(.3, .62), l: 1 }); };
 const rocket = heart => { if (!calm && rockets.length < 8) rockets.push({ x: rnd(.1, .9) * W, y: H + 10, to: rnd(.1, .42) * H, heart, c: Math.random() * 5 | 0 }); };
 const float = (x, y, n = 1) => { if (!calm) for (let i = 0; i < n && floats.length < 60; i++) floats.push({ x: x + rnd(-50, 50), y: y + rnd(-20, 20), v: rnd(70, 190), w: rnd(0, 6.3), r: rnd(12, 30), a: rnd(-.5, .5), l: 1, k: rnd(.22, .45), s: Math.random() < .3 ? spud : hearts[Math.random() * 3 | 0] }); };
 function blast(x, y, c, heart) {
-  const n = lite ? 26 : 54; ring(x, y, 260, '#fff', 2);
+  const n = Q > 1 ? 34 : 54; ring(x, y, 260, '#fff', 2);
   for (let i = 0; i < n && sparks.length < 1100; i++) {
     const a = i / n * 6.283; let vx, vy;
     if (heart) { vx = 16 * Math.sin(a) ** 3 * 15; vy = -(13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)) * 15; }
@@ -509,8 +479,8 @@ function blast(x, y, c, heart) {
   }
 }
 function onBeat(n) {
-  const down = n % 3 === 0, done = app.classList.contains('done'); pulse = down ? 1 : .5;
-  if (done) { if (down) rocket(n % 2 === 0); if (n % 6 === 0) comet(); float(rnd(W / H > 1.25 ? .38 : .05, .95) * W, H + 20, lite ? 1 : 2); return; }
+  const down = n % 3 === 0, done = isDone; pulse = down ? 1 : .5;
+  if (done) { if (down) rocket(n % 2 === 0); if (n % 6 === 0) comet(); float(rnd(W / H > 1.25 ? .38 : .05, .95) * W, H + 20, Q > 1 ? 1 : 2); return; }
   if (t > finish) return;
   if (down) ring(caretX, caretY, 420, ['#8be9ff', '#ff7eb0', '#ffe29a', '#c79bff'][n / 3 & 3]);
   if (n % 4 === 0) comet();
@@ -521,53 +491,203 @@ function onLine(i) {
   if (rows[i].fx === 'freeze') shake = 14;
   if (i === 1 || rows[i - 1].blank) { spin = { at: t, axis: spins++ % 3 }; warp = 1.5; rocket(); rocket(); rocket(true); }
 }
+// drop finished particles without making a new list every frame
+const keep = (a, f) => { let n = 0; for (let i = 0; i < a.length; i++) if (f(a[i])) a[n++] = a[i]; a.length = n; };
+const plain = () => g.setTransform(D, 0, 0, D, 0, 0);
+const streaks = Array.from({ length: 16 }, () => []), dashes = Array.from({ length: 6 }, () => []), HUES = ['#ffe29a', '#8be9ff', '#eef4ff', '#c79bff'];
+const strokeAll = a => { g.beginPath(); for (let i = 0; i < a.length; i += 4) { g.moveTo(a[i], a[i + 1]); g.lineTo(a[i + 2], a[i + 3]); } g.stroke(); a.length = 0; };
 function drawDeep(dt) {
-  warp *= Math.exp(-dt * 1.7); deepA = mix(deepA, app.classList.contains('done') ? 0 : 1, 1 - Math.exp(-dt * 2));
+  warp *= Math.exp(-dt * 1.7); deepA = mix(deepA, isDone ? 0 : 1, 1 - Math.exp(-dt * 2));
   if (deepA < .02) return;
-  const f = Math.max(W, H) * .32, v = (.07 + warp * .75) * (fx === 'freeze' ? .12 : 1), n = lite ? 60 : deep.length;
-  g.lineCap = 'round'; g.strokeStyle = '#bcd4ff';
+  const f = Math.max(W, H) * .32, v = (.07 + warp * .75) * (fx === 'freeze' ? .12 : 1), n = 24 + (deep.length - 24) * QN[Q] | 0;
   for (let i = 0; i < n; i++) {
     const p = deep[i], z0 = p.z; p.z -= dt * v;
     if (p.z < .05) { p.z = 1; p.x = rnd(-1, 1); p.y = rnd(-1, 1); continue; }
     const x = W / 2 + p.x / p.z * f, y = H / 2 + p.y / p.z * f; if (x < -80 || y < -80 || x > W + 80 || y > H + 80) { p.z = 1; continue; }
     if (p.s) { const r = Math.min(54, 7 / p.z); g.globalAlpha = Math.min(.5, (1 - p.z) * .7) * deepA; g.drawImage(p.s, x - r, y - r, r * 2, r * 2); }
-    else { const zb = Math.min(1, z0 + v * .035), xb = W / 2 + p.x / zb * f, yb = H / 2 + p.y / zb * f; g.globalAlpha = (1 - p.z) * .75 * deepA; g.lineWidth = Math.min(3, .5 / p.z); g.beginPath(); g.moveTo(xb, yb); g.lineTo(x + .1, y); g.stroke(); }
+    else { const zb = Math.min(1, z0 + v * .035); dashes[Math.min(5, p.z * 6 | 0)].push(W / 2 + p.x / zb * f, H / 2 + p.y / zb * f, x + .1, y); }
   }
+  g.lineCap = 'round'; g.strokeStyle = '#bcd4ff';
+  dashes.forEach((a, i) => { if (!a.length) return; const z = (i + .5) / 6; g.globalAlpha = (1 - z) * .75 * deepA; g.lineWidth = Math.min(3, .5 / z); strokeAll(a); });
 }
 function drawWild(dt) {
   // a make-believe equalizer along the bottom
   if (state === 'play' && t < finish + 1 && !calm) {
-    const n = lite ? 28 : 56, w = W / n;
-    for (let i = 0; i < n; i++) { const k = Math.abs(Math.sin(i * 1.7 + beatN * 2.3) * Math.cos(i * .53 - beatN)), h = H * (.012 + .13 * k * (.25 + pulse * .75)); g.globalAlpha = .34; g.fillStyle = ['#8be9ff', '#78b4ff', '#c79bff', '#ff7eb0'][i * 4 / n | 0]; g.fillRect(i * w + 2, H - h, w - 4, h); }
+    const n = 56, w = W / n; g.globalAlpha = .34;
+    for (let c = 0; c < 4; c++) { g.fillStyle = ['#8be9ff', '#78b4ff', '#c79bff', '#ff7eb0'][c]; g.beginPath(); for (let i = c * 14; i < c * 14 + 14; i++) { const k = Math.abs(Math.sin(i * 1.7 + beatN * 2.3) * Math.cos(i * .53 - beatN)), h = H * (.012 + .13 * k * (.25 + pulse * .75)); g.rect(i * w + 2, H - h, w - 4, h); } g.fill(); }
   }
-  rings = rings.filter(r => (r.l -= dt * 1.25) > 0);
+  keep(rings, r => (r.l -= dt * 1.25) > 0);
   for (const r of rings) { r.r += r.v * dt; g.globalAlpha = r.l * .7; g.strokeStyle = r.c; g.lineWidth = r.w * r.l + .5; g.beginPath(); g.arc(r.x, r.y, r.r, 0, 6.3); g.stroke(); }
-  comets = comets.filter(c => (c.l -= dt * 1.1) > 0);
-  for (const c of comets) { const ux = Math.cos(c.a), uy = Math.sin(c.a); c.x += ux * c.v * dt; c.y += uy * c.v * dt; g.strokeStyle = '#eaf4ff'; for (const [len, w, a] of [[230, 1, .25], [120, 2, .45], [46, 3, .8]]) { g.globalAlpha = a * Math.min(1, c.l * 2); g.lineWidth = w; g.beginPath(); g.moveTo(c.x - ux * len, c.y - uy * len); g.lineTo(c.x, c.y); g.stroke(); } g.globalAlpha = Math.min(1, c.l * 2); g.drawImage(white, c.x - 9, c.y - 9, 18, 18); }
-  rockets = rockets.filter(r => { r.y -= dt * H * .95; if (r.y <= r.to) { blast(r.x, r.y, r.c, r.heart); return false; } g.globalAlpha = 1; g.drawImage(fire[r.c], r.x - 6, r.y - 6, 12, 12); g.globalAlpha = .5; g.strokeStyle = '#ffe29a'; g.lineWidth = 2; g.beginPath(); g.moveTo(r.x, r.y); g.lineTo(r.x, r.y + 60); g.stroke(); return true; });
+  keep(comets, c => (c.l -= dt * 1.1) > 0 && c.x < W + 260);
+  for (const c of comets) { const ux = Math.cos(c.a), uy = Math.sin(c.a), a = Math.min(1, c.l * 2); c.x += ux * c.v * dt; c.y += uy * c.v * dt; g.setTransform(D * ux, D * uy, -D * uy, D * ux, D * c.x, D * c.y); g.globalAlpha = a; g.drawImage(tail, -230, -3, 230, 6); plain(); g.drawImage(white, c.x - 9, c.y - 9, 18, 18); }
+  keep(rockets, r => { r.y -= dt * H * .95; if (r.y <= r.to) { blast(r.x, r.y, r.c, r.heart); return false; } g.globalAlpha = 1; g.drawImage(fire[r.c], r.x - 6, r.y - 6, 12, 12); g.globalAlpha = .5; g.fillStyle = '#ffe29a'; g.fillRect(r.x - 1, r.y, 2, 60); return true; });
 }
+const tail = stamp(230, 6, x => { const l = x.createLinearGradient(0, 0, 230, 0); l.addColorStop(0, '#eaf4ff00'); l.addColorStop(.5, '#eaf4ff59'); l.addColorStop(1, '#eaf4ffff'); x.fillStyle = l; x.beginPath(); x.moveTo(0, 3); x.lineTo(230, 1); x.lineTo(230, 5); x.fill(); });
 function drawFloats(dt) {
-  floats = floats.filter(p => (p.l -= dt * p.k) > 0);
-  for (const p of floats) { p.y -= p.v * dt; p.w += dt * 3; g.save(); g.globalAlpha = Math.min(1, p.l * 2.5); g.translate(p.x + Math.sin(p.w) * 22, p.y); g.rotate(p.a + Math.sin(p.w * .8) * .4); const k = 1 + pulse * .25; g.drawImage(p.s, -p.r * k, -p.r * k * .9, p.r * 2 * k, p.r * 1.8 * k); g.restore(); }
+  keep(floats, p => (p.l -= dt * p.k) > 0);
+  for (const p of floats) { p.y -= p.v * dt; p.w += dt * 3; const a = p.a + Math.sin(p.w * .8) * .4, k = 1 + pulse * .25, c = Math.cos(a) * D, n = Math.sin(a) * D; g.globalAlpha = Math.min(1, p.l * 2.5); g.setTransform(c, n, -n, c, (p.x + Math.sin(p.w) * 22) * D, p.y * D); g.drawImage(p.s, -p.r * k, -p.r * k * .9, p.r * 2 * k, p.r * 1.8 * k); }
+  plain();
 }
 function drawSnow(dt, px, py, now) {
-  g.clearRect(0, 0, W, H); g.globalCompositeOperation = 'lighter'; if (!calm) drawDeep(dt); drawWild(dt);
-  for (const f of flakes) {
-    const sp = fall * (1 + flurry * 1.9);
+  plain(); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.clearRect(0, 0, W, H);
+  drawLetters(now); plain();
+  frostA = clamp(frostA + (fx === 'freeze' && !isDone ? dt : -dt) * 2, 0, 1); if (frostA > .01 && frost) { g.globalAlpha = E.ease(frostA); g.drawImage(frost, 0, 0, W, H); }
+  g.globalCompositeOperation = 'lighter'; if (!calm) drawDeep(dt); drawWild(dt);
+  const many = 120 + 70 * QN[Q];
+  for (let i = 0; i < many; i++) {
+    const f = flakes[i], sp = fall * (1 + flurry * 1.9);
     f.y += dt * sp * (.028 + f.z * .055) + py * f.z / H; f.x += dt * sp * Math.sin(now * .5 + f.w) * .012 + px * f.z / W + dt * flurry * .05 * f.z;
     if (f.y > 1.06) { f.y = -.05; f.x = Math.random(); } else if (f.y < -.07) f.y = 1.05;
     if (f.x > 1.05) f.x = -.04; else if (f.x < -.05) f.x = 1.04;
     g.globalAlpha = f.a * (f.extra ? .3 + flurry * .7 : 1) * (f.r > 8 ? 1 : .75 + .25 * Math.sin(now * 2 + f.w * 9));
     g.drawImage(f.s, f.x * W - f.r, f.y * H - f.r, f.r * 2, f.r * 2);
   }
-  sparks = sparks.filter(p => (p.l -= dt * p.k) > 0);
+  keep(sparks, p => (p.l -= dt * p.k) > 0);
   for (const p of sparks) {
     const ox = p.x, oy = p.y; p.x += p.vx * dt; p.y += p.vy * dt;
-    if (p.streak) { p.vx *= 1 + dt * 1.6; p.vy *= 1 + dt * 1.6; g.globalAlpha = Math.min(1, p.l * 1.6); g.strokeStyle = p.c; g.lineWidth = 1.6; g.beginPath(); g.moveTo(p.x - (p.x - ox) * 3.2, p.y - (p.y - oy) * 3.2); g.lineTo(p.x, p.y); g.stroke(); }
+    if (p.streak) { p.vx *= 1 + dt * 1.6; p.vy *= 1 + dt * 1.6; if (ox > -60 && oy > -60 && ox < W + 60 && oy < H + 60) streaks[p.c * 4 + Math.min(3, p.l * 6.4 | 0)].push(p.x - (p.x - ox) * 3.2, p.y - (p.y - oy) * 3.2, p.x, p.y); else p.l = 0; }
     else { p.vx *= 1 - dt * 2.2; p.vy += dt * 26; g.globalAlpha = p.l; g.drawImage(p.s, p.x - p.r, p.y - p.r, p.r * 2, p.r * 2); }
   }
+  g.lineWidth = 1.6; streaks.forEach((a, i) => { if (a.length) { g.globalAlpha = (i % 4 + 1) / 4; g.strokeStyle = HUES[i >> 2]; strokeAll(a); } });
   g.globalCompositeOperation = 'source-over'; drawFloats(dt); g.globalAlpha = 1;
 }
+
+/* ── curves: the same easing the browser uses, looked up from small tables ── */
+const bez = (x1, y1, x2, y2) => { const T = new Float32Array(130); for (let i = 1; i < 128; i++) { let a = 0, b = 1, u = .5; for (let k = 0; k < 20; k++) { u = (a + b) / 2; 3 * u * (1 - u) ** 2 * x1 + 3 * u * u * (1 - u) * x2 + u ** 3 < i / 128 ? a = u : b = u; } T[i] = 3 * u * (1 - u) ** 2 * y1 + 3 * u * u * (1 - u) * y2 + u ** 3; } T[128] = T[129] = 1; return x => { x = x <= 0 ? 0 : x >= 1 ? 128 : x * 128; const i = x | 0; return T[i] + (T[i + 1] - T[i]) * (x - i); }; };
+const E = { io: bez(.42, 0, .58, 1), out: bez(0, 0, .58, 1), ease: bez(.25, .1, .25, 1), fly: bez(.18, 1.35, .4, 1), boom: bez(.1, .7, .3, 1), rise: bez(.16, .8, .24, 1) };
+const KV = [0, 0, 0]; // keys(p, frames): where an animation is at p, from [at, a, b, c] stops
+const keys = (p, K) => { let i = 1; while (i < K.length - 1 && p > K[i][0]) i++; const a = K[i - 1], b = K[i], k = E.io((p - a[0]) / (b[0] - a[0] || 1)); for (let j = 0; j < 3; j++) KV[j] = mix(a[j + 1] || 0, b[j + 1] || 0, k); return KV; };
+const frac = x => x - Math.floor(x), sway = x => { x = x / 2 - Math.floor(x / 2); return E.io(x < .5 ? x * 2 : 2 - x * 2); };
+
+/* ── letters: the line being typed is made of ready-made letter pictures ── */
+const INK = { 't-key': '#c79bff', 't-str': '#ffe9b8', 't-num': '#ffb27a', 't-pun': '#5fe0c2', 't-dot': '#eef4ff', 't-fn': '#78b4ff', 't-a': '#ff7eb0', 't-b': '#8be9ff', 't-com': '#cfdcff', her: '#ffe29a' };
+const WAVE = [[0, 0, 0, 1], [.25, -.2, -5, 1.1], [.42, .05, 0, 1], [.6, 0, 0, 1], [1, 0, 0, 1]];
+let inks = new Map(), warming = 0;
+function letter(ch, c, hot) {
+  const key = (hot ? '!' : c) + ch; let sp = inks.get(key); if (sp) return sp;
+  const u = Math.max(20, em * D / QD[Q] * 1.06), n = Math.ceil(u * 2.4), far = n * 2, ink = hot ? '#fff' : INK[c];
+  sp = stamp(n, n, x => {
+    x.font = `700 ${u}px "JetBrains Mono",ui-monospace,"Cascadia Code",Consolas,monospace`; x.textAlign = 'center';
+    const m = x.measureText('0'), y = n / 2 + ((m.fontBoundingBoxAscent ?? u * 1.02) - (m.fontBoundingBoxDescent ?? u * .3)) / 2;
+    x.fillStyle = ink; x.shadowOffsetX = far;
+    for (const [b, col, al] of hot ? [[.8, '#fff', 1], [.12, '#fff', 1]] : c === 'her' ? [[.6, '#ffd36b', .8], [.1, '#fff', .4]] : [[.42, ink, .55]]) { x.shadowBlur = b * u; x.shadowColor = col; x.globalAlpha = al; x.fillText(ch, n / 2 - far, y); }
+    x.shadowColor = 'transparent'; x.globalAlpha = 1; x.fillText(ch, n / 2, y);
+  });
+  inks.set(key, sp); return sp;
+}
+function warm() { // make the pictures ahead of time, a few at a time
+  const me = ++warming, todo = rows.flatMap(r => r.chars).filter(k => k.ch !== ' '); let i = 0;
+  (function some() { if (me !== warming) return; const end = performance.now() + 6; while (i < todo.length && performance.now() < end) { letter(todo[i].ch, todo[i].c); letter(todo[i].ch, '', true); i++; } if (i < todo.length) setTimeout(some, 24); })();
+}
+// the camera as plain numbers, so a point in the code can be placed on the screen
+const M = { a: 1, b: 0, c: 0, d: 1, e: 0, f: 0, x: 0, y: 0, p: 1000 }; let PX = 0, PY = 0;
+function lens(x, y, rx, ry, rz, s) {
+  const k = Math.PI / 180, cx = Math.cos(rx * k), sx = Math.sin(rx * k), cy = Math.cos(ry * k), sy = Math.sin(ry * k), cz = Math.cos(rz * k), sz = Math.sin(rz * k);
+  M.a = cy * cz * s; M.b = -cy * sz * s; M.c = (cx * sz + sx * sy * cz) * s; M.d = (cx * cz - sx * sy * sz) * s; M.e = (sx * sz - cx * sy * cz) * s; M.f = (sx * cz + cx * sy * sz) * s; M.x = x; M.y = y; M.p = Math.max(700, W * .95);
+}
+function place(x, y) { x -= cam.x; y -= cam.y; const f = M.p / Math.max(60, M.p - M.e * x - M.f * y); PX = W / 2 + (M.a * x + M.b * y + M.x - W / 2) * f; PY = H / 2 + (M.c * x + M.d * y + M.y - H / 2) * f; }
+function put(k, x, y, turn, size, alpha, hot) {
+  place(x, y); const ox = PX, oy = PY; if (ox < -300 || oy < -300 || ox > W + 300 || oy > H + 300) return;
+  place(x + cw, y); const ax = (PX - ox) / cw, ay = (PY - oy) / cw; place(x, y + cw); const bx = (PX - ox) / cw, by = (PY - oy) / cw;
+  const c = Math.cos(turn) * size * D, n = Math.sin(turn) * size * D, h = em * 1.2 / 1.06;
+  g.setTransform(ax * c + bx * n, ay * c + by * n, bx * c - ax * n, by * c - ay * n, ox * D, oy * D);
+  g.globalAlpha = alpha; g.drawImage(letter(k.ch, k.c), -h, -h, h * 2, h * 2);
+  if (hot > .01) { g.globalAlpha = alpha * hot; g.drawImage(letter(k.ch, '', true), -h, -h, h * 2, h * 2); }
+}
+const RAD = Math.PI / 180, landed = r => t >= r.at + r.dur + .6;
+function drawLetters(now) {
+  if (boomed) { // every letter in the note flies apart
+    const s = t - finish - 1.9, k = E.boom(s / 1.5), a = 1 - E.ease(s / 1.3); if (a < .01) return;
+    rows.forEach((r, i) => { const near = Math.abs(i - cur), al = a * (near === 0 ? 1 : near < 4 ? .62 : .3); for (let j = r.indent; j < r.chars.length; j++) { const c = r.chars[j]; if (c.ch !== ' ') put(c, (j + .5) * cw + c.x * 9 * em * k, (i + .5) * lh + c.y * 9 * em * k, c.a * 4 * k * RAD, 1 + 1.2 * k, al, 0); } });
+    return;
+  }
+  if (isDone) return;
+  const [, bt] = tempo();
+  for (let i = Math.max(0, cur - 3); i <= cur; i++) {
+    const r = rows[i]; if (r.blank || r.ty || !r.n) continue;
+    const len = r.chars.length, m = len - r.indent, since = state === 'gate' ? now : t - r.at - r.dur - .45;
+    for (let j = r.indent; j < r.n; j++) {
+      const c = r.chars[j]; if (c.ch === ' ') continue;
+      const age = state === 'gate' ? 9 : t - r.at - r.dur * (j - r.indent) / m, x = (j + .5) * cw, y = (i + .5) * lh;
+      if (age < .6 && !calm) { const k = 1 - E.fly(age / .6); put(c, x + c.x * em * k, y + c.y * em * k, c.a * k * RAD, Math.max(.02, 1 + (c.z - 1) * k), Math.min(1, age * 30 + .3), 1 - E.out(age / .8)); }
+      else { const w = since - j * .038; if (w > 0 && i === cur && !calm) { keys(frac(w / (bt * 2)), WAVE); put(c, x, y + KV[0] * em, KV[1] * RAD, KV[2], 1, 1 - E.out(age / .8)); } else put(c, x, y, 0, 1, 1, calm ? 0 : 1 - E.out(age / .8)); }
+    }
+  }
+}
+
+/* ── backdrop: soft light on a tiny canvas that is stretched over the screen ── */
+const bgc = $('bg'), b2 = bgc.getContext('2d', { alpha: false });
+let BW = 0, BH = 0, light = null, frost = null, frostA = 0, sunA = 0, rayA = 0, endL = 0, odd = 0;
+const blob = (x, w, h, rx, ry, cx, cy, stops) => { x.save(); x.translate(w * cx, h * cy); x.scale(w * rx, h * ry); const r = x.createRadialGradient(0, 0, 0, 0, 0, 1); for (const [o, c] of stops) r.addColorStop(o, c); x.fillStyle = r; x.fillRect(-20, -20, 40, 40); x.restore(); };
+function backdrop() {
+  const k = 288 / Math.max(W, H); BW = bgc.width = Math.max(8, Math.round(W * k)); BH = bgc.height = Math.max(8, Math.round(H * k));
+  const w = BW * 1.6, h = BH * 1.6, v = BW * 1.8, u = BH * 1.8, sc = Math.max(BW / 1200, BH / 900);
+  light = {
+    base: stamp(BW, BH, x => { x.fillStyle = '#04050c'; x.fillRect(0, 0, BW, BH); x.translate(-BW * .3, -BH * .3); blob(x, w, h, .44, .4, .74, .52, [[0, '#123c7a8c'], [1, '#123c7a00']]); blob(x, w, h, .38, .34, .3, .28, [[0, '#43207f8c'], [1, '#43207f00']]); }),
+    sun: stamp(BW, BH, x => { x.translate(-BW * .3, -BH * .3); blob(x, w, h, .6, .46, .6, .78, [[0, '#ff9a5a73'], [.5, '#ff5f7a33'], [.75, '#ff5f7a00']]); }),
+    a1: stamp(Math.ceil(v), Math.ceil(u), x => { blob(x, v, u, .38, .1, .62, .44, [[0, '#8a5cff6b'], [1, '#8a5cff00']]); blob(x, v, u, .46, .12, .42, .36, [[0, '#2fe0b85c'], [1, '#2fe0b800']]); }),
+    a2: stamp(Math.ceil(v), Math.ceil(u), x => { blob(x, v, u, .44, .09, .36, .52, [[0, '#3f9bff5c'], [1, '#3f9bff00']]); blob(x, v, u, .4, .11, .6, .6, [[0, '#ff5fa84d'], [1, '#ff5fa800']]); }),
+    rays: stamp(540, 540, x => { x.translate(270, 270); for (let i = 0; i < 18; i++) for (const [a, b, o] of [[0, 7, 1], [7, 8, .85], [8, 9, .6], [9, 10, .35], [10, 11, .12]]) { x.fillStyle = `rgba(255,217,138,${.141 * o})`; x.beginPath(); x.moveTo(0, 0); x.arc(0, 0, 270, (i * 20 + a) * RAD, (i * 20 + b) * RAD); x.fill(); } x.globalCompositeOperation = 'destination-in'; const r = x.createRadialGradient(0, 0, 0, 0, 0, 270); r.addColorStop(0, '#000'); r.addColorStop(1, '#0000'); x.fillStyle = r; x.fillRect(-270, -270, 540, 540); }),
+    sky: stamp(BW, BH, x => { const l = x.createLinearGradient(0, BH - 900 * sc, 0, BH); for (const [o, c] of [[0, '#0a0b26'], [.5, '#27246a'], [.82, '#5d4a9c'], [1, '#a26fae']]) l.addColorStop(o, c); x.fillStyle = l; x.fillRect(0, 0, BW, BH); }),
+    halo: stamp(256, 256, x => { const r = x.createRadialGradient(128, 128, 0, 128, 128, 128); r.addColorStop(.45, 'rgba(255,233,196,.55)'); r.addColorStop(1, 'rgba(255,207,160,0)'); x.fillStyle = r; x.fillRect(0, 0, 256, 256); }), sc,
+  };
+  frost = stamp(BW, BH, x => { blob(x, BW, BH, .5, .5, .5, .5, [[0, '#bfe6ff00'], [.62, '#bfe6ff00'], [.84, '#bfe6ff1f'], [1, '#e6f6ff47']]); x.shadowColor = '#cdeaff6b'; x.shadowBlur = Math.min(BW, BH) * .12; x.shadowOffsetX = 4000; x.fillStyle = '#000'; x.beginPath(); x.rect(-4100, -100, BW + 200, BH + 200); x.rect(-4000, 0, BW, BH); x.fill('evenodd'); });
+}
+function drawBackdrop(dt, now) {
+  sunA = clamp(sunA + (sunny && !isDone ? dt : -dt) / 2.2, 0, 1); rayA = clamp(rayA + (fx === 'sun' && !isDone ? dt : -dt), 0, 1); endL = clamp(endL + (isDone ? dt : -dt) / 2.4, 0, 1);
+  if ((odd ^= 1) || !light) return; // slow, soft light: every other frame is plenty
+  const e = E.ease(endL); b2.globalAlpha = 1;
+  if (e < .999) {
+    b2.drawImage(light.base, 0, 0); if (sunA > .005) { b2.globalAlpha = E.ease(sunA); b2.drawImage(light.sun, 0, 0); }
+    const aur = (sp, p) => { const a = (-16 + 30 * p) * RAD, z = 1 + .3 * p, c = Math.cos(a) * z, n = Math.sin(a) * z; b2.setTransform(c, n, -n, c, BW / 2, BH / 2); b2.drawImage(sp, -BW * .9, -BH * .9, BW * 1.8, BH * 1.8); };
+    b2.globalAlpha = .55; const n = calm ? 0 : now; aur(light.a1, sway(n / 13)); aur(light.a2, 1 - sway(n / 9));
+    if (rayA > .005) { const a = n / 26 * 6.2832, c = Math.cos(a), k = Math.sin(a), r = Math.max(BW, BH) * .965; b2.globalAlpha = E.ease(rayA); b2.setTransform(c, k, -k, c, BW / 2, BH / 2); b2.drawImage(light.rays, -r, -r, r * 2, r * 2); }
+    b2.setTransform(1, 0, 0, 1, 0, 0);
+  }
+  if (e > .001) {
+    const [lead, bt] = tempo(), k = calm ? 1 : 1 + .22 * (1 - E.out(frac((t - lead) / bt / 3))), r = 330 * light.sc * k, x = BW / 2, y = BH - 380 * light.sc;
+    b2.globalAlpha = e; b2.drawImage(light.sky, 0, 0); b2.drawImage(light.halo, x - r, y - r, r * 2, r * 2);
+  }
+}
+
+/* ── the ending: the drawing is cut into pictures once, then only moved ── */
+const setc = $('set'), castc = $('cast'), c2 = castc.getContext('2d'), art = document.querySelector('#end > svg');
+let cast = null, casting = 0, doneAt = 0;
+const TREES = [[60, 500, 78, 140, 0], [150, 530, 58, 104, 0], [1010, 486, 84, 151, 0], [1104, 524, 62, 112, 0], [930, 528, 52, 94, 0], [222, 524, 112, 202, 1], [-24, 560, 128, 230, 1], [876, 528, 106, 191, 1], [1090, 556, 132, 238, 1, .93]];
+const DANCE = [[0, -3.4, 0], [.125, -2, -26], [.25, 0, 0], [.5, 3.4, 0], [.625, 2, -26], [.75, 0, 0], [1, -3.4, 0]], TIP = [[0, 0, 0], [.7, 0, 0], [.78, -58, -22], [.86, -64, 200], [.94, -6, 360], [1, 0, 360]];
+async function rehearse() {
+  const me = ++casting, s = Math.max(W / 1200, H / 900), d = Math.min(devicePixelRatio || 1, 2, Math.sqrt(2.1e6 / (W * H))), defs = art.querySelector('defs').outerHTML;
+  const shot = async (box, body, z = 1) => { const [x, y, w, h] = box, im = new Image(), pw = Math.ceil(w * s * d * z), ph = Math.ceil(h * s * d * z); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box.join(' ')}" width="${pw}" height="${ph}" preserveAspectRatio="none">${defs}${body}</svg>`); await im.decode(); return { x, y, w, h, c: stamp(pw, ph, k => k.drawImage(im, 0, 0, pw, ph)) }; };
+  const only = (root, ...drop) => { const c = root.cloneNode(true); drop.forEach(q => c.querySelectorAll(q).forEach(e => e.remove())); return c.innerHTML; };
+  const dance = art.querySelector('#dance'), scarf = [...dance.children].filter(e => /^M(462 556|477 578|473 607|462 565)/.test(e.getAttribute('d') || '')), group = q => dance.querySelector(q).outerHTML, scarfSvg = scarf.map(e => e.outerHTML).join('');
+  scarf.forEach(e => e.classList.add('scarf')); const pine = art.querySelector('#pine').innerHTML, mound = [...art.children].slice(-2).map(e => e.outerHTML).join('');
+  const scene = art.cloneNode(true); scene.querySelectorAll('defs,#halo2,.tree,#pair,rect').forEach(e => e.remove()); [...scene.children].slice(-2).forEach(e => e.remove());
+  const vw = W / s, vh = H / s, vx = 600 - vw / 2, vy = 900 - vh, head2 = dance.querySelector('#hd2').cloneNode(true); head2.querySelector('.hat').remove();
+  const [back, body, h1, sc, h2, hat, love, snow, p0, p1] = await Promise.all([shot([vx, vy, vw, vh], scene.innerHTML), shot([376, 520, 448, 304], only(dance, '.hd', '#love', '.scarf')), shot([448, 430, 116, 144], group('#hd1')), shot([450, 546, 112, 114], scarfSvg), shot([638, 466, 118, 110], head2.outerHTML), shot([634, 416, 122, 82], group('.hat')), shot([570, 544, 60, 50], group('#love'), 1.42), shot([318, 780, 580, 92], mound), shot([0, 0, 100, 180], `<g fill="#3a3787">${pine}</g>`, .84), shot([0, 0, 100, 180], `<g fill="#2a2768">${pine}</g>`, 1.32)]);
+  if (me !== casting) return;
+  setc.width = back.c.width; setc.height = back.c.height; setc.getContext('2d').drawImage(back.c, 0, 0); castc.width = Math.round(W * d); castc.height = Math.round(H * d);
+  setc.setAttribute('role', 'img'); setc.setAttribute('aria-label', art.getAttribute('aria-label')); art.style.display = 'none';
+  cast = { s: s * d, ox: -vx * s * d, oy: -vy * s * d, body, h1, sc, h2, hat, love, snow, pines: [p0, p1] };
+}
+function drawCast() {
+  if (!cast || (!isDone && endL <= 0)) return;
+  const { s, ox, oy } = cast, [lead, bt] = tempo(), B = calm ? 0 : Math.max(0, (t - lead) / bt), draw = p => c2.drawImage(p.c, p.x, p.y, p.w, p.h);
+  let a = 1, b = 0, x = 0, y = 0; // a small turning-and-moving matrix, in the drawing's own units
+  const use = (deg, px, py, dx, dy, z = 1) => { const r = deg * RAD, c = Math.cos(r) * z, n = Math.sin(r) * z, tx = px + dx - c * px + n * py, ty = py + dy - n * px - c * py; const A = a * c - b * n, C = b * c + a * n, X = a * tx - b * ty + x, Y = b * tx + a * ty + y; c2.setTransform(A * s, C * s, -C * s, A * s, X * s + ox, Y * s + oy); return [A, C, X, Y]; };
+  c2.setTransform(s, 0, 0, s, ox, oy); c2.clearRect(-ox / s, 400, castc.width / s, 500); if (oy > -400 * s) c2.clearRect(-ox / s, -oy / s, castc.width / s, 400 + oy / s);
+  const lean = calm ? 0 : -3.5 + 7 * sway(B / 4);
+  TREES.forEach(([tx, ty, w, h, k, part = 1], i) => { use((i - k * 5) % 2 ? -lean : lean, tx + w / 2, ty + h, 0, 0); const p = cast.pines[k].c; c2.drawImage(p, 0, 0, p.width, p.height * part, tx, ty, w, h * part); });
+  const rise = 46 * (1 - E.rise((t - finish - 3) / 3)); keys(frac(B / 4), DANCE);
+  // turn first, then hop along the turned axis, like the original
+  const r = calm ? 0 : KV[0] * RAD, hop = calm ? 0 : KV[1]; [a, b, x, y] = use(calm ? 0 : KV[0], 600, 801, -Math.sin(r) * hop, Math.cos(r) * hop + rise);
+  draw(cast.body); const nod = calm ? 0 : -10 + 20 * sway(B / 2);
+  use(nod, 505, 562, 0, 0); draw(cast.h1); use(0, 0, 0, 0, 0); draw(cast.sc);
+  const keepM = [a, b, x, y]; [a, b, x, y] = use(-nod, 695, 562, 0, 0); draw(cast.h2); keys(frac(B / 8), TIP); use(calm ? 0 : KV[1], 695, 484, 0, calm ? 0 : KV[0]); draw(cast.hat);
+  [a, b, x, y] = keepM; use(0, 600, 560, 0, 0, calm ? 1 : 1 + .42 * (1 - E.out(frac(B)))); draw(cast.love);
+  a = 1; b = x = y = 0; use(0, 0, 0, 0, 0); draw(cast.snow);
+}
+let recast = 0;
+function remake() { resized = false; inks = new Map(); backdrop(); warm(); clearTimeout(recast); recast = setTimeout(() => rehearse().catch(() => {}), cast ? 250 : 0); }
 
 /* ── camera ── */
 const POSES = [[7, -15, -8], [-8, 16, -9], [6, 15, 7], [-7, -14, 8], [6, -17, -8], [-6, 15, -10], [7, 16, 8], [-8, -15, 7]]; // tilt x, y, z
@@ -582,19 +702,20 @@ function step(dt, now) {
     const len = r.chars.length, k = r.dur ? clamp((t - r.at) / r.dur, 0, 1) : 1, n = t < r.at ? 0 : r.indent + Math.ceil((len - r.indent) * k);
     if (t >= r.at) at = i;
     if (n !== r.n) {
-      for (let j = 0; j < len; j++) if ((j < n) !== (j < r.n)) r.chars[j].classList.toggle('on', j < n);
-      if (n > r.n && state === 'play' && i && n) spark(caretX, caretY, lite ? 4 : 9);
-      r.n = n; r.el.classList.toggle('seen', n > 0);
+      if (n > r.n && state === 'play' && i && n) spark(caretX, caretY, Q > 1 ? 5 : 9);
+      r.n = n; const seen = n > 0; if (seen !== r.seen) r.el.classList.toggle('seen', r.seen = seen);
     }
   });
   if (at !== cur || !rows[cur].el.classList.contains('now')) {
+    if (at < cur) rows.forEach(r => { r.ty = null; });
     cur = at; rows.forEach((r, i) => { r.el.classList.toggle('now', i === cur); r.el.classList.toggle('near', i !== cur && Math.abs(i - cur) < 4); });
-    fx = state === 'play' ? rows[cur].fx : ''; app.dataset.fx = fx; if (state === 'play' && cur && !rows[cur].close && t > prevT) onLine(cur); app.classList.toggle('sun', fx === 'sun' || (state === 'play' && !!rows[cur - 1]?.fx.includes('sun') && t < finish));
+    fx = state === 'play' ? rows[cur].fx : ''; if (state === 'play' && cur && !rows[cur].close && t > prevT) onLine(cur); sunny = fx === 'sun' || (state === 'play' && !!rows[cur - 1]?.fx.includes('sun') && t < finish);
   }
-  const r = rows[cur], cx = r.n * cw, cy = cur * lh; r.el.classList.toggle('full', t > r.at + r.dur + .45);
+  const r = rows[cur], cx = r.n * cw, cy = cur * lh;
+  rows.forEach((r, i) => { const ty = !r.blank && i !== cur && r.n === r.chars.length && (i < cur - 3 || landed(r)); if (ty !== r.ty) r.el.classList.toggle('typed', r.ty = ty); }); // finished lines go back to being ordinary text
   const [lead, bt] = tempo(), bn = Math.floor((t - lead) / bt); if (state === 'play' && bn !== beatN) { if (bn === beatN + 1 && bn >= 0) onBeat(bn); beatN = bn; }
   pulse *= Math.exp(-dt * 5); shake *= Math.exp(-dt * 6); spring(tilt, dt); spring(punch, dt);
-  caret.style.transform = `translate(${cx}px,${cy}px)`; band.style.transform = `translateY(${cy}px)`;
+  if (cx !== wasX || cy !== wasY) { caret.style.transform = `translate(${cx}px,${cy}px)`; if (cy !== wasY) band.style.transform = `translateY(${cy}px)`; wasX = cx; wasY = cy; }
 
   // effects
   fall = mix(fall, fx === 'freeze' ? 0 : 1, 1 - Math.exp(-dt * 7)); flurry = mix(flurry, fx === 'flurry' || fx === 'sway' ? 1 : 0, 1 - Math.exp(-dt * 1.8));
@@ -617,34 +738,43 @@ function step(dt, now) {
   const q = calm ? 0 : 1, turn = [0, 0, 0];
   if (spin) { const k = (t - spin.at) / 1.05; if (k < 0 || k >= 1) spin = null; else turn[spin.axis] = 360 * (1 - (1 - k) ** 3) * (spins % 2 ? 1 : -1); }
   const jx = shake * Math.sin(now * 71) * q, jy = shake * Math.cos(now * 57) * q;
-  world.style.transform = `translate3d(${W / 2 + jx}px,${H * cam.fy + jy}px,0) rotateX(${(cam.rx + Math.sin(now * .9) * 2.4 + turn[1]) * q}deg) rotateY(${(cam.ry + Math.sin(now * .7) * 3.4 + tilt.x * .8 + turn[2]) * q}deg) rotateZ(${(cam.rz + tilt.x * .55 + turn[0]) * q}deg) scale(${cam.s * (1 + (zoomKick * 1.8 + punch.x + pulse * .022) * q)}) translate(${-cam.x}px,${-cam.y}px)`;
-  const b = caret.getBoundingClientRect(); caretX = b.left + b.width / 2; caretY = b.top + b.height / 2;
-
+  const vx = W / 2 + jx, vy = H * cam.fy + jy, ax = (cam.rx + Math.sin(now * .9) * 2.4 + turn[1]) * q, ay = (cam.ry + Math.sin(now * .7) * 3.4 + tilt.x * .8 + turn[2]) * q, az = (cam.rz + tilt.x * .55 + turn[0]) * q, zoom = cam.s * (1 + (zoomKick * 1.8 + punch.x + pulse * .022) * q);
+  lens(vx, vy, ax, ay, az, zoom); place(cx + em * .035, cy + em * .83); caretX = PX; caretY = PY;
+  if (endL < .6) world.style.transform = `translate3d(${vx.toFixed(2)}px,${vy.toFixed(2)}px,0) rotateX(${ax.toFixed(3)}deg) rotateY(${ay.toFixed(3)}deg) rotateZ(${az.toFixed(3)}deg) scale(${zoom.toFixed(4)}) translate(${(-cam.x).toFixed(2)}px,${(-cam.y).toFixed(2)}px)`;
   if (state === 'play' && t > finish + .55 && !burstDone) { burstDone = true; burst(W / 2, H / 2); shake = 20; warp = 2; for (const [v, c] of [[900, '#ffe29a'], [650, '#ff7eb0'], [420, '#8be9ff']]) ring(W / 2, H / 2, v, c, 7); }
   const boom = state === 'play' && t > finish + 1.9; if (boom !== boomed) { boomed = boom; code.classList.toggle('boom', boom); if (boom && t < finish + 3) { burst(W / 2, H / 2); shake = 16; for (let i = 0; i < 5; i++) rocket(i % 2 === 0); for (let i = 0; i < 24; i++) float(rnd(W / H > 1.25 ? .38 : .05, .95) * W, H * rnd(.5, 1.05)); } }
-  app.classList.toggle('done', state === 'play' && t > finish + 3);
-  if (app.classList.contains('done')) flurry = Math.max(flurry, .25);
-  drawSnow(dt, calm ? 0 : clamp((ox - cam.x) * cam.s * .35, -40, 40), calm ? 0 : clamp((oy - cam.y) * cam.s * .35, -40, 40), now);
+  const dn = state === 'play' && t > finish + 3; if (dn !== isDone) app.classList.toggle('done', isDone = dn);
+  if (isDone) flurry = Math.max(flurry, .25);
+  drawSnow(dt, calm ? 0 : clamp((ox - cam.x) * cam.s * .35, -40, 40), calm ? 0 : clamp((oy - cam.y) * cam.s * .35, -40, 40), now); drawBackdrop(dt, now); drawCast();
   prevT = t;
 }
-let caretX = 0, caretY = 0;
+let caretX = 0, caretY = 0, wasX = -1, wasY = -1, sunny = false;
 
 /* ── clock and controls ── */
 let paused = false, was = performance.now(), silent = false;
 const icon = () => { $('ppi').setAttribute('d', paused ? 'M4 2v14l11-7z' : 'M4 2h4v14H4zM10 2h4v14h-4z'); $('pp').setAttribute('aria-label', paused ? 'Play' : 'Pause'); };
+// if a device cannot keep up, quietly draw fewer sparks; if that does not help, put them back
+let sum = 0, cnt = -20, before = 0, calmTill = 0;
+function tune2(gap, ms) {
+  if (gap > 250 || document.hidden) { sum = 0; cnt = -10; return; }
+  if (++cnt > 0) sum += gap; if (cnt < 40) return;
+  const avg = sum / cnt; sum = 0; cnt = -8;
+  if (before) { if (avg > before * .93) { Q--; crisp(); calmTill = ms + 20000; } before = 0; }
+  else if (avg > 20.5 && Q < 3 && ms > calmTill) { before = avg; Q++; crisp(); }
+}
+let barAt = 0;
 function frame(ms) {
-  const gap = ms - was, dt = Math.min(.1, gap / 1000); was = ms;
-  if (gap < 250) { lag = mix(lag, gap, .03); if (!lite && ms > 6000 && lag > 42) { lite = true; app.classList.add('lite'); } } // slower phones get a lighter show
+  const gap = ms - was; requestAnimationFrame(frame); if (gap < 10.5) return; // very fast screens do not need every frame
+  const dt = Math.min(.1, gap / 1000); was = ms; if (resized) remake(); tune2(gap, ms);
   if (state === 'play' && !paused) {
     if (tube && music.paused && t < finish + 2) { /* the video is loading or showing an ad: wait for it */ }
     else if (silent || music.paused) t += dt;
     else { const real = Math.max(0, music.currentTime - from), d = real - t - dt; t = Math.abs(d) > (tube ? .35 : .15) ? real : t + dt + d * .12; }
     const hold = 14; // let the song carry on over the ending, then fade
     if (isSong && t > finish + hold && !music.paused) { music.volume = clamp(1 - (t - finish - hold) / 4, 0, 1); if (t > finish + hold + 4) music.pause(); }
-    const p = clamp(t / total, 0, 1); if (document.activeElement !== $('seek') || !dragging) $('seek').value = p * 1000; $('seek').style.setProperty('--p', p * 100 + '%');
+    const p = clamp(t / total, 0, 1); if (ms - barAt > 120 && !isDone) { barAt = ms; if (document.activeElement !== $('seek') || !dragging) $('seek').value = p * 1000; $('seek').style.setProperty('--p', p * 100 + '%'); }
   }
   if (!paused || state !== 'play') step(dt, ms / 1000);
-  requestAnimationFrame(frame);
 }
 let dragging = false;
 function jump(to) { t = prevT = to; burstDone = t > finish + .55; music.volume = 1; try { music.currentTime = from + to; } catch {} }
@@ -659,12 +789,12 @@ async function play() {
   if ($('go').disabled) return;
   if (starting) { if (tube) music.play(); return; } // a second tap, for phones that held the sound back
   starting = true; if (tube) { $('hint').textContent = 'Starting the song'; setTimeout(() => { if (starting) $('hint').textContent = 'Tap Play once more'; }, 4000); }
-  jump(0); paused = false; icon(); app.classList.remove('done', 'blink');
+  jump(0); paused = false; icon(); app.classList.remove('done', 'blink'); isDone = false;
   silent = false; try { await music.play(); } catch { silent = true; }
   starting = false; begin();
 }
 function toggle() {
-  if (state !== 'play' || app.classList.contains('done')) return;
+  if (state !== 'play' || isDone) return;
   paused = !paused; app.classList.toggle('blink', paused); icon();
   if (paused) music.pause(); else if (!silent) music.play().catch(() => { silent = true; });
 }
@@ -695,10 +825,10 @@ if (location.hash === '#sync') ready.then(() => {
 });
 { // the title at the end, one letter at a time
   const h = document.querySelector('#words h2'), text = h.textContent; let i = 0; h.setAttribute('aria-label', text);
-  h.innerHTML = text.split(' ').map(w => `<span aria-hidden="true">${[...w].map(c => `<i style="--i:${i++};--r:${rnd(-200, 200).toFixed()}deg">${c}</i>`).join('')}</span>`).join(' ');
+  h.innerHTML = text.split(' ').map(w => `<span aria-hidden="true">${[...w].map(c => `<i style="--i:${i++};--r:${rnd(-200, 200).toFixed()}deg" data-c="${c}">${c}</i>`).join('')}</span>`).join(' ');
 }
 requestAnimationFrame(frame);
-window.__lynn = { jump, get t() { return t; }, get finish() { return finish; }, get music() { return music; }, get mains() { return mains; }, get tube() { return tube; }, get lite() { return lite; }, get lag() { return lag; }, ready };
+window.__lynn = { jump, get t() { return t; }, get finish() { return finish; }, get music() { return music; }, get mains() { return mains; }, get tube() { return tube; }, get saving() { return Q; }, get caret() { return [caretX, caretY]; }, get scene() { return !!cast; }, ready };
 }
 </script>
 </body>
