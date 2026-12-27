@@ -97,17 +97,6 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-o
 #gate p{margin:0 0 22px;color:#dbe6ff;font-size:17px}
 #gate small{display:block;margin-top:16px;color:var(--mist);font-size:14px}
 .play #gate{opacity:0;visibility:hidden}
-#bar{position:absolute;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom,0px));margin:auto;width:min(560px,100% - 32px);display:flex;align-items:center;gap:6px;opacity:0;visibility:hidden;transition:opacity .5s}
-.play:not(.done) #bar{opacity:.55;visibility:visible}
-#bar:hover,#bar:focus-within{opacity:1!important}
-#bar button{width:44px;display:grid;place-items:center;border-radius:10px}
-#bar svg{width:18px;height:18px}
-#seek{flex:1;height:44px;margin:0;background:none;appearance:none;-webkit-appearance:none;cursor:pointer;--p:0%}
-#seek::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:linear-gradient(90deg,var(--gold) var(--p),#ffffff33 var(--p))}
-#seek::-moz-range-track{height:3px;border-radius:2px;background:linear-gradient(90deg,var(--gold) var(--p),#ffffff33 var(--p))}
-#seek::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;margin-top:-5px;border-radius:50%;background:var(--gold)}
-#seek::-moz-range-thumb{width:13px;height:13px;border:0;border-radius:50%;background:var(--gold)}
-
 #tube{position:absolute;right:0;bottom:0;width:200px;height:200px;overflow:hidden;opacity:0;pointer-events:none}
 #tube iframe{display:block;width:100%;height:100%;border:0}
 
@@ -183,12 +172,6 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-o
   <div id="gate"><p>I wrote you something, Lynn.</p>
     <button class="go" id="go" disabled><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg>Play</button>
     <small id="hint">Best with the sound on</small></div>
-
-  <div id="bar">
-    <button id="pp" aria-label="Pause"><svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path id="ppi" d="M4 2h4v14H4zM10 2h4v14h-4z"/></svg></button>
-    <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position in the song">
-    <button id="mute" aria-label="Mute"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 7v4h3l4 3V4L5 7z" fill="currentColor"/><path id="mi" d="M12 6.5q2 2.5 0 5M14.5 4.5q3.6 4.500 0 9"/></svg></button>
-  </div>
 
   <div id="sync" hidden><p id="sy1"></p><code id="sy2"></code><button class="quiet" id="sy3"></button></div>
   <div class="sr" id="script"></div>
@@ -752,7 +735,6 @@ let caretX = 0, caretY = 0, wasX = -1, wasY = -1, sunny = false;
 
 /* ── clock and controls ── */
 let paused = false, was = performance.now(), silent = false;
-const icon = () => { $('ppi').setAttribute('d', paused ? 'M4 2v14l11-7z' : 'M4 2h4v14H4zM10 2h4v14h-4z'); $('pp').setAttribute('aria-label', paused ? 'Play' : 'Pause'); };
 // if a device cannot keep up, quietly draw fewer sparks; if that does not help, put them back
 let sum = 0, cnt = -20, before = 0, calmTill = 0;
 function tune2(gap, ms) {
@@ -762,7 +744,6 @@ function tune2(gap, ms) {
   if (before) { if (avg > before * .93) { Q--; crisp(); calmTill = ms + 20000; } before = 0; }
   else if (avg > 20.5 && Q < 3 && ms > calmTill) { before = avg; Q++; crisp(); }
 }
-let barAt = 0;
 function frame(ms) {
   const gap = ms - was; requestAnimationFrame(frame); if (gap < 10.5) return; // very fast screens do not need every frame
   const dt = Math.min(.1, gap / 1000); was = ms; if (resized) remake(); tune2(gap, ms);
@@ -772,39 +753,35 @@ function frame(ms) {
     else { const real = Math.max(0, music.currentTime - from), d = real - t - dt; t = Math.abs(d) > (tube ? .35 : .15) ? real : t + dt + d * .12; }
     const hold = 14; // let the song carry on over the ending, then fade
     if (isSong && t > finish + hold && !music.paused) { music.volume = clamp(1 - (t - finish - hold) / 4, 0, 1); if (t > finish + hold + 4) music.pause(); }
-    const p = clamp(t / total, 0, 1); if (ms - barAt > 120 && !isDone) { barAt = ms; if (document.activeElement !== $('seek') || !dragging) $('seek').value = p * 1000; $('seek').style.setProperty('--p', p * 100 + '%'); }
   }
   if (!paused || state !== 'play') step(dt, ms / 1000);
 }
-let dragging = false;
 function jump(to) { t = prevT = to; burstDone = t > finish + .55; music.volume = 1; try { music.currentTime = from + to; } catch {} }
 function begin() { state = 'play'; app.classList.add('play'); app.classList.remove('blink'); rows[cur].el.classList.remove('now'); warp = 2.2; for (const v of [300, 520, 760]) ring(W / 2, H * .6, v, '#ffe29a', 5); $('hint').textContent = 'Best with the sound on'; }
 let starting = false;
 function onTube(s) { // someone used the video's own buttons
   if (s === 1 && state === 'gate' && !starting && !syncing && location.hash !== '#sync') begin();
   if (state !== 'play' || t > finish) return;
-  if (s === 1 && paused) { paused = false; app.classList.remove('blink'); icon(); } else if (s === 2 && !paused && !starting) { paused = true; app.classList.add('blink'); icon(); }
+  if (s === 1 && paused) { paused = false; app.classList.remove('blink'); } else if (s === 2 && !paused && !starting) { paused = true; app.classList.add('blink'); }
 }
 async function play() {
   if ($('go').disabled) return;
   if (starting) { if (tube) music.play(); return; } // a second tap, for phones that held the sound back
   starting = true; if (tube) { $('hint').textContent = 'Starting the song'; setTimeout(() => { if (starting) $('hint').textContent = 'Tap Play once more'; }, 4000); }
-  jump(0); paused = false; icon(); app.classList.remove('done', 'blink'); isDone = false;
+  jump(0); paused = false; app.classList.remove('done', 'blink'); isDone = false;
   silent = false; try { await music.play(); } catch { silent = true; }
   starting = false; begin();
 }
 function toggle() {
   if (state !== 'play' || isDone) return;
-  paused = !paused; app.classList.toggle('blink', paused); icon();
+  paused = !paused; app.classList.toggle('blink', paused);
   if (paused) music.pause(); else if (!silent) music.play().catch(() => { silent = true; });
 }
-// A page opened in the background must not run on without her
-document.addEventListener('visibilitychange', () => { if (document.hidden && state === 'play' && !paused) toggle(); });
-$('go').onclick = play; $('again').onclick = play; $('pp').onclick = toggle;
-$('mute').onclick = () => { music.muted = !music.muted; $('mi').setAttribute('d', music.muted ? 'M12 7l4 4M16 7l-4 4' : 'M12 6.5q2 2.5 0 5M14.5 4.5q3.6 4.500 0 9'); $('mute').setAttribute('aria-label', music.muted ? 'Unmute' : 'Mute'); };
-$('seek').oninput = e => { dragging = true; jump(e.target.value / 1000 * total); }; $('seek').onchange = () => { dragging = false; };
-$('stage').onclick = toggle;
-addEventListener('keydown', e => { if (e.code !== 'Space' || /BUTTON|INPUT/.test(e.target.tagName)) return; e.preventDefault(); syncing ? tap() : state === 'gate' ? play() : toggle(); });
+// If she leaves the page it waits for her, and carries on when she comes back
+document.addEventListener('visibilitychange', () => { if (state === 'play' && !isDone && document.hidden !== paused) toggle(); });
+$('go').onclick = play; $('again').onclick = play;
+app.addEventListener('click', () => { if (paused) toggle(); }); // a tap never pauses; it only wakes the song if a phone kept it stopped
+addEventListener('keydown', e => { if (e.code !== 'Space' || /BUTTON|INPUT/.test(e.target.tagName)) return; e.preventDefault(); syncing ? tap() : state === 'gate' ? play() : paused && toggle(); });
 
 /* ── #sync: tap along to time the lines to a song ── */
 let syncing = false, taps = [];
